@@ -4,153 +4,105 @@
       {{- $t1 := index $p.work_tiles 1 -}}
       {{- $t2 := index $p.work_tiles 2 -}}
       {{- $t3 := index $p.work_tiles 3 -}}
-      <section class="work panel" id="werdegang">
-        <div class="section-head">
-          <div class="section-head-left">
-            <p class="eyebrow">01 // {{ $ui.nav_work }}</p>
-            <h2 class="panel-title">{{ $ui.work_heading }}</h2>
-          </div>
-          <span class="section-code" aria-hidden="true">BAUHAUS-RASTER // 4:8</span>
-        </div>
+      <section class="section work" id="werdegang">
+        <div class="wrap">
+          <div class="split-4-8">
+            <!-- LEFT 4 COLUMNS: STICKY THESIS & TECHNICAL STACK -->
+            <aside class="work-aside" id="expertise">
+              <h2 class="section-title">{{ $ui.work_heading }}</h2>
+              <p class="lead-serif">{{ $ui.team_title }}</p>
+              <p class="body-copy">{{ $ui.team_body }}</p>
 
-        <div class="work-layout">
-          <!-- LEFT 4 COLUMNS: ARCHITECTURAL THESIS & TECHNICAL STACK MATRIX -->
-          <aside class="team" id="expertise">
-            <span class="spec-index">01.A // STACK &amp; ARCHITEKTUR</span>
-            <h3 class="team-title">{{ $ui.team_title }}</h3>
-            <p>{{ $ui.team_body }}</p>
-            <ul class="services">
-              {{- range $idx, $chip := $p.stack_chips }}
-              <li>
-                <span class="stack-idx">{{ printf "%02d" (add $idx 1) }}</span>
-                <span class="chip chip--md chip--dark">{{ $chip }}</span>
-              </li>
-              {{- end }}
-            </ul>
-            <a href="{{ .Site.Params.github }}" target="_blank" rel="noopener" class="pill pill--ink">{{ $ui.team_cta }}</a>
-          </aside>
+              <ul class="stack-list">
+                {{- range $p.stack_chips }}
+                <li>{{ . }}</li>
+                {{- end }}
+              </ul>
 
-          <!-- RIGHT 8 COLUMNS: HORIZONTAL ARCHITECTURAL PLATES (01.1 – 01.4) -->
-          <div class="grid">
-            <!-- Plate 01.1: Axians Infoma -->
-            <article class="tile">
-              <div class="img">
-                <svg class="work-img" viewBox="0 0 620 420" xmlns="http://www.w3.org/2000/svg">
-                  <rect class="svg-bg" width="620" height="420" fill="#EAE5DC"/>
-                  <line class="svg-rule" x1="0" y1="210" x2="620" y2="210" stroke="#111111" stroke-opacity="0.16" stroke-width="1"/>
-                  <line class="svg-rule" x1="450" y1="0" x2="450" y2="420" stroke="#111111" stroke-opacity="0.16" stroke-width="1"/>
-                  <line class="svg-rule" x1="40" y1="68" x2="580" y2="68" stroke="#111111" stroke-opacity="0.28" stroke-width="1.5"/>
-                  <line class="svg-rule" x1="40" y1="348" x2="580" y2="348" stroke="#111111" stroke-opacity="0.28" stroke-width="1.5"/>
-                  <circle cx="450" cy="162" r="66" fill="#F2B705" style="mix-blend-mode:multiply"/>
-                  <circle cx="408" cy="232" r="66" fill="#1858C8" style="mix-blend-mode:multiply"/>
-                  <circle cx="492" cy="232" r="66" fill="#D92B2B" style="mix-blend-mode:multiply"/>
-                  <text x="40" y="48" fill="#D92B2B" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="700" letter-spacing="2.2">{{ $t0.svg_eyebrow }}</text>
-                  <text class="svg-title" x="40" y="234" fill="#111111" font-family="Big Shoulders Display, sans-serif" font-weight="900" font-size="82" letter-spacing="1">C# &amp; AL</text>
-                  <text class="svg-sub" x="40" y="384" fill="#5C5953" font-family="Instrument Serif, serif" font-style="italic" font-size="23">{{ $t0.svg_sub }}</text>
-                </svg>
-              </div>
-              <div class="meta">
-                <div class="left">
-                  <div class="tile-index-row">
-                    <span class="tile-num">01.1</span>
-                    <span class="chip chip--sm chip--dark">{{ $t0.chip }}</span>
-                  </div>
+              <a href="{{ .Site.Params.github }}" target="_blank" rel="noopener" class="btn btn--outline">{{ $ui.team_cta }}</a>
+            </aside>
+
+            <!-- RIGHT 8 COLUMNS: FOUR CLEAN HORIZONTAL SPLIT ROWS -->
+            <div class="work-rows">
+              <!-- Row 1: Axians Infoma -->
+              <article class="work-row">
+                <div class="work-plate" aria-hidden="true">
+                  <svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+                    <rect class="svg-bg" width="240" height="160" fill="#EAE5DC"/>
+                    <line class="svg-rule" x1="0" y1="80" x2="240" y2="80" stroke="#111111" stroke-opacity="0.18" stroke-width="1"/>
+                    <line class="svg-rule" x1="120" y1="0" x2="120" y2="160" stroke="#111111" stroke-opacity="0.18" stroke-width="1"/>
+                    <circle class="svg-mix" cx="120" cy="60" r="34" fill="#F2B705"/>
+                    <circle class="svg-mix" cx="98" cy="96" r="34" fill="#1858C8"/>
+                    <circle class="svg-mix" cx="142" cy="96" r="34" fill="#D92B2B"/>
+                  </svg>
+                </div>
+                <div class="work-copy">
+                  <span class="meta-label">{{ $t0.chip }}</span>
                   <h3>{{ $t0.title }}</h3>
+                  <p>{{ $t0.desc | safeHTML }}</p>
                 </div>
-                <p>{{ $t0.desc | safeHTML }}</p>
-              </div>
-            </article>
+              </article>
 
-            <!-- Plate 01.2: Techniker für Informationstechnik -->
-            <article class="tile">
-              <div class="img">
-                <svg class="work-img" viewBox="0 0 620 420" xmlns="http://www.w3.org/2000/svg">
-                  <rect class="svg-bg" width="620" height="420" fill="#EAE5DC"/>
-                  <line class="svg-rule" x1="0" y1="210" x2="620" y2="210" stroke="#111111" stroke-opacity="0.16" stroke-width="1"/>
-                  <line class="svg-rule" x1="460" y1="0" x2="460" y2="420" stroke="#111111" stroke-opacity="0.16" stroke-width="1"/>
-                  <line class="svg-rule" x1="40" y1="68" x2="580" y2="68" stroke="#111111" stroke-opacity="0.28" stroke-width="1.5"/>
-                  <line class="svg-rule" x1="40" y1="348" x2="580" y2="348" stroke="#111111" stroke-opacity="0.28" stroke-width="1.5"/>
-                  <rect x="382" y="132" width="156" height="156" fill="none" stroke="#111111" stroke-width="2" stroke-opacity="0.4"/>
-                  <circle cx="460" cy="210" r="68" fill="#F2B705"/>
-                  <circle cx="504" cy="236" r="42" fill="#1858C8"/>
-                  <rect x="394" y="144" width="36" height="36" fill="#D92B2B"/>
-                  <text x="40" y="48" fill="#B88400" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="700" letter-spacing="2.2">{{ $t1.svg_eyebrow }}</text>
-                  <text class="svg-title" x="40" y="232" fill="#111111" font-family="Big Shoulders Display, sans-serif" font-weight="900" font-size="62">{{ if eq .Site.Language.Lang "en" }}IT TECHNICIAN{{ else }}TECHNIKER IT{{ end }}</text>
-                  <text class="svg-sub" x="40" y="384" fill="#5C5953" font-family="Instrument Serif, serif" font-style="italic" font-size="23">{{ $t1.svg_sub }}</text>
-                </svg>
-              </div>
-              <div class="meta">
-                <div class="left">
-                  <div class="tile-index-row">
-                    <span class="tile-num">01.2</span>
-                    <span class="chip chip--sm chip--dark">{{ $t1.chip }}</span>
-                  </div>
+              <!-- Row 2: Techniker für Informationstechnik -->
+              <article class="work-row">
+                <div class="work-plate" aria-hidden="true">
+                  <svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+                    <rect class="svg-bg" width="240" height="160" fill="#EAE5DC"/>
+                    <line class="svg-rule" x1="0" y1="80" x2="240" y2="80" stroke="#111111" stroke-opacity="0.18" stroke-width="1"/>
+                    <line class="svg-rule" x1="120" y1="0" x2="120" y2="160" stroke="#111111" stroke-opacity="0.18" stroke-width="1"/>
+                    <rect class="svg-stroke" x="72" y="32" width="96" height="96" fill="none" stroke="#111111" stroke-opacity="0.45" stroke-width="1.5"/>
+                    <circle class="svg-mix" cx="120" cy="80" r="38" fill="#F2B705"/>
+                    <circle class="svg-mix" cx="146" cy="96" r="24" fill="#1858C8"/>
+                    <rect class="svg-mix" x="80" y="40" width="24" height="24" fill="#D92B2B"/>
+                  </svg>
+                </div>
+                <div class="work-copy">
+                  <span class="meta-label">{{ $t1.chip }}</span>
                   <h3>{{ $t1.title }}</h3>
+                  <p>{{ $t1.desc | safeHTML }}</p>
                 </div>
-                <p>{{ $t1.desc | safeHTML }}</p>
-              </div>
-            </article>
+              </article>
 
-            <!-- Plate 01.3: Balluff GmbH -->
-            <article class="tile">
-              <div class="img">
-                <svg class="work-img" viewBox="0 0 620 420" xmlns="http://www.w3.org/2000/svg">
-                  <rect class="svg-bg" width="620" height="420" fill="#EAE5DC"/>
-                  <line class="svg-rule" x1="0" y1="210" x2="620" y2="210" stroke="#111111" stroke-opacity="0.16" stroke-width="1"/>
-                  <line class="svg-rule" x1="460" y1="0" x2="460" y2="420" stroke="#111111" stroke-opacity="0.16" stroke-width="1"/>
-                  <line class="svg-rule" x1="40" y1="68" x2="580" y2="68" stroke="#111111" stroke-opacity="0.28" stroke-width="1.5"/>
-                  <line class="svg-rule" x1="40" y1="348" x2="580" y2="348" stroke="#111111" stroke-opacity="0.28" stroke-width="1.5"/>
-                  <circle cx="468" cy="166" r="64" fill="#1858C8"/>
-                  <circle cx="424" cy="236" r="58" fill="#D92B2B"/>
-                  <circle cx="498" cy="242" r="52" fill="#F2B705"/>
-                  <text x="40" y="48" fill="#1858C8" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="700" letter-spacing="2.2">{{ $t2.svg_eyebrow }}</text>
-                  <text class="svg-title" x="40" y="198" fill="#111111" font-family="Big Shoulders Display, sans-serif" font-weight="900" font-size="64">ANGULAR &amp;</text>
-                  <text class="svg-title" x="40" y="264" fill="#111111" font-family="Big Shoulders Display, sans-serif" font-weight="900" font-size="64">IO-LINK</text>
-                  <text class="svg-sub" x="40" y="384" fill="#5C5953" font-family="Instrument Serif, serif" font-style="italic" font-size="23">{{ $t2.svg_sub }}</text>
-                </svg>
-              </div>
-              <div class="meta">
-                <div class="left">
-                  <div class="tile-index-row">
-                    <span class="tile-num">01.3</span>
-                    <span class="chip chip--sm chip--dark">{{ $t2.chip }}</span>
-                  </div>
+              <!-- Row 3: Balluff GmbH -->
+              <article class="work-row">
+                <div class="work-plate" aria-hidden="true">
+                  <svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+                    <rect class="svg-bg" width="240" height="160" fill="#EAE5DC"/>
+                    <line class="svg-rule" x1="0" y1="80" x2="240" y2="80" stroke="#111111" stroke-opacity="0.18" stroke-width="1"/>
+                    <line class="svg-rule" x1="120" y1="0" x2="120" y2="160" stroke="#111111" stroke-opacity="0.18" stroke-width="1"/>
+                    <circle class="svg-mix" cx="92" cy="80" r="36" fill="#1858C8"/>
+                    <circle class="svg-mix" cx="148" cy="80" r="36" fill="#D92B2B"/>
+                    <circle class="svg-mix" cx="120" cy="80" r="22" fill="#F2B705"/>
+                  </svg>
+                </div>
+                <div class="work-copy">
+                  <span class="meta-label">{{ $t2.chip }}</span>
                   <h3>{{ $t2.title }}</h3>
+                  <p>{{ $t2.desc | safeHTML }}</p>
                 </div>
-                <p>{{ $t2.desc | safeHTML }}</p>
-              </div>
-            </article>
+              </article>
 
-            <!-- Plate 01.4: Self-Hosted Proxmox & Portainer Homelab -->
-            <article class="tile">
-              <div class="img">
-                <svg class="work-img" viewBox="0 0 620 420" xmlns="http://www.w3.org/2000/svg">
-                  <rect class="svg-bg" width="620" height="420" fill="#EAE5DC"/>
-                  <line class="svg-rule" x1="0" y1="210" x2="620" y2="210" stroke="#111111" stroke-opacity="0.16" stroke-width="1"/>
-                  <line class="svg-rule" x1="450" y1="0" x2="450" y2="420" stroke="#111111" stroke-opacity="0.16" stroke-width="1"/>
-                  <line class="svg-rule" x1="40" y1="68" x2="580" y2="68" stroke="#111111" stroke-opacity="0.28" stroke-width="1.5"/>
-                  <line class="svg-rule" x1="40" y1="348" x2="580" y2="348" stroke="#111111" stroke-opacity="0.28" stroke-width="1.5"/>
-                  <circle cx="450" cy="210" r="108" fill="none" stroke="#1858C8" stroke-width="2"/>
-                  <circle cx="450" cy="210" r="72" fill="none" stroke="#D92B2B" stroke-width="2"/>
-                  <circle cx="450" cy="186" r="30" fill="#F2B705"/>
-                  <circle cx="429" cy="222" r="30" fill="#1858C8"/>
-                  <circle cx="471" cy="222" r="30" fill="#D92B2B"/>
-                  <text x="40" y="48" fill="#D92B2B" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="700" letter-spacing="2.2">{{ $t3.svg_eyebrow }}</text>
-                  <text class="svg-title" x="40" y="232" fill="#111111" font-family="Big Shoulders Display, sans-serif" font-weight="900" font-size="76">HOMELAB</text>
-                  <text class="svg-sub" x="40" y="384" fill="#5C5953" font-family="Instrument Serif, serif" font-style="italic" font-size="23">{{ $t3.svg_sub }}</text>
-                </svg>
-              </div>
-              <div class="meta">
-                <div class="left">
-                  <div class="tile-index-row">
-                    <span class="tile-num">01.4</span>
-                    <span class="chip chip--sm chip--dark">{{ $t3.chip }}</span>
-                  </div>
-                  <h3>{{ $t3.title }}</h3>
+              <!-- Row 4: Docker & Homelab -->
+              <article class="work-row">
+                <div class="work-plate" aria-hidden="true">
+                  <svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+                    <rect class="svg-bg" width="240" height="160" fill="#EAE5DC"/>
+                    <line class="svg-rule" x1="0" y1="80" x2="240" y2="80" stroke="#111111" stroke-opacity="0.18" stroke-width="1"/>
+                    <line class="svg-rule" x1="120" y1="0" x2="120" y2="160" stroke="#111111" stroke-opacity="0.18" stroke-width="1"/>
+                    <circle cx="120" cy="80" r="54" fill="none" stroke="#1858C8" stroke-width="1.5"/>
+                    <circle cx="120" cy="80" r="34" fill="none" stroke="#D92B2B" stroke-width="1.5"/>
+                    <circle class="svg-mix" cx="120" cy="68" r="16" fill="#F2B705"/>
+                    <circle class="svg-mix" cx="109" cy="88" r="16" fill="#1858C8"/>
+                    <circle class="svg-mix" cx="131" cy="88" r="16" fill="#D92B2B"/>
+                  </svg>
                 </div>
-                <p>{{ $t3.desc | safeHTML }}</p>
-              </div>
-            </article>
+                <div class="work-copy">
+                  <span class="meta-label">{{ $t3.chip }}</span>
+                  <h3>{{ $t3.title }}</h3>
+                  <p>{{ $t3.desc | safeHTML }}</p>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </section>

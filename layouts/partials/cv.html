@@ -1,171 +1,158 @@
       {{- $p := index .Site.Data (printf "profile_%s" .Site.Language.Lang) -}}
       {{- $ui := $p.ui -}}
       {{- $cv := $p.cv -}}
-      <section class="cv-panel panel" id="lebenslauf">
-        <div class="cv-panel-head">
-          <div class="cv-panel-title-wrap">
-            <p class="eyebrow">03 // {{ $ui.cv_eyebrow }}</p>
-            <h2 class="panel-title">{{ $ui.cv_heading }}</h2>
+      <section class="section cv-section" id="lebenslauf">
+        <div class="wrap">
+          <div class="band-head">
+            <h2 class="section-title">{{ $ui.cv_heading }}</h2>
+            <a href="{{ .Site.Params.cv_url }}" download="Moritz_Hammer_Lebenslauf.pdf" class="btn btn--primary" id="cv-section-download-btn">{{ $ui.cv_download }}</a>
           </div>
-          <div class="cv-head-action">
-            <a href="{{ .Site.Params.cv_url }}" download="Moritz_Hammer_Lebenslauf.pdf" class="pill pill--ink" id="cv-section-download-btn">{{ $ui.cv_download }}</a>
-          </div>
-        </div>
 
-        <div class="cv-grid">
-          <!-- LEFT 4 COLUMNS: SWISS SPECIFICATION DOSSIER -->
-          <aside class="cv-sidebar">
-            <div class="cv-profile-card">
-              <div class="cv-avatar">
-                <img src="/img/portrait.jpg" width="76" height="76" loading="lazy" alt="Moritz Hammer" />
-              </div>
-              <div class="cv-profile-meta">
-                <h3>Moritz Hammer</h3>
-                <p>{{ $ui.cv_role_sub }}</p>
-              </div>
-            </div>
-
-            <div class="cv-side-block">
-              <h3 class="cv-sec-heading"><span class="cv-sec-dot dot--red"></span>{{ $ui.cv_sec_contact }}</h3>
-              <ul class="cv-data-list">
-                <li>
-                  <span class="cv-data-label">{{ $ui.cv_lbl_email }}</span>
-                  <a class="cv-data-val" href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>
-                </li>
-                <li>
-                  <span class="cv-data-label">{{ $ui.cv_lbl_region }}</span>
-                  <span class="cv-data-val">{{ .Site.Params.location }}</span>
-                </li>
-                <li>
-                  <span class="cv-data-label">{{ $ui.cv_lbl_profiles }}</span>
-                  <a class="cv-data-val" href="{{ .Site.Params.github }}" target="_blank" rel="noopener">github.com/MoritzHammer</a>
-                </li>
-              </ul>
-            </div>
-
-            <div class="cv-side-block">
-              <h3 class="cv-sec-heading"><span class="cv-sec-dot dot--blue"></span>{{ $ui.cv_sec_skills }}</h3>
-              <div class="cv-skill-bars">
-                {{- range $cv.skills }}
-                {{- $filled := .filled -}}
-                {{- $color := .color -}}
-                <div class="cv-skill-item">
-                  <div class="cv-skill-top">
-                    <span class="cv-skill-name">{{ .name }}</span>
-                    <span class="cv-skill-lvl">{{ .level }}</span>
-                  </div>
-                  <div class="cv-segments">
-                    {{- range seq 1 6 }}
-                    <span class="cv-seg{{ if le . $filled }} {{ $color }}{{ end }}"></span>
-                    {{- end }}
-                  </div>
+          <div class="split-4-8 cv-split">
+            <!-- LEFT 4 COLUMNS: OPEN SWISS DOSSIER -->
+            <aside class="cv-sidebar">
+              <div class="cv-profile">
+                <div class="cv-avatar">
+                  <img src="/img/portrait.jpg" width="76" height="76" loading="lazy" alt="Moritz Hammer" />
                 </div>
-                {{- end }}
+                <div class="cv-profile-meta">
+                  <h3>Moritz Hammer</h3>
+                  <p>{{ $ui.cv_role_sub }}</p>
+                </div>
               </div>
-            </div>
 
-            <div class="cv-side-block">
-              <h3 class="cv-sec-heading"><span class="cv-sec-dot dot--yellow"></span>{{ $ui.cv_sec_tech }}</h3>
-              <ul class="cv-bullet-list cv-bullet-list--blue">
-                {{- range $cv.tech_points }}
-                <li>{{ . | safeHTML }}</li>
-                {{- end }}
-              </ul>
-            </div>
-
-            <div class="cv-side-block">
-              <h3 class="cv-sec-heading"><span class="cv-sec-dot dot--red"></span>{{ $ui.cv_sec_workstyle }}</h3>
-              <ul class="cv-bullet-list">
-                {{- range $cv.work_style }}
-                <li>{{ . }}</li>
-                {{- end }}
-              </ul>
-            </div>
-
-            <div class="cv-side-block">
-              <h3 class="cv-sec-heading"><span class="cv-sec-dot dot--blue"></span>{{ $ui.cv_sec_quals }}</h3>
-              <ul class="cv-bullet-list cv-bullet-list--yellow">
-                {{- range $cv.qualifications }}
-                <li>{{ . | safeHTML }}</li>
-                {{- end }}
-              </ul>
-            </div>
-          </aside>
-
-          <!-- RIGHT 8 COLUMNS: TABULAR SWISS CURRICULUM VITAE (HORIZONTAL RULES, ZERO BOX-IN-BOX) -->
-          <div class="cv-main-col">
-            <div class="cv-timeline-group">
-              <div class="cv-group-bar">
-                <span class="spec-index">03.1</span>
-                <h3 class="cv-sec-heading"><span class="cv-sec-dot dot--red"></span>{{ $ui.cv_sec_exp }}</h3>
+              <div class="cv-side-block">
+                <h3 class="cv-sec-heading">{{ $ui.cv_sec_contact }}</h3>
+                <ul class="cv-data-list">
+                  <li>
+                    <span class="cv-data-label">{{ $ui.cv_lbl_email }}</span>
+                    <a class="cv-data-val" href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>
+                  </li>
+                  <li>
+                    <span class="cv-data-label">{{ $ui.cv_lbl_region }}</span>
+                    <span class="cv-data-val">{{ .Site.Params.location }}</span>
+                  </li>
+                  <li>
+                    <span class="cv-data-label">{{ $ui.cv_lbl_profiles }}</span>
+                    <a class="cv-data-val" href="{{ .Site.Params.github }}" target="_blank" rel="noopener">github.com/MoritzHammer</a>
+                  </li>
+                </ul>
               </div>
-              <div class="cv-timeline-list">
-                {{- range $cv.experience }}
-                <article class="cv-entry{{ if .color }} cv-entry--{{ .color }}{{ end }}">
-                  <div class="cv-entry-aside">
-                    <span class="cv-entry-date">{{ .date }}</span>
-                    <span class="cv-entry-org">{{ .org }}</span>
-                    {{- if .badge }}
-                    <span class="cv-badge cv-badge--{{ .color }}">{{ .badge }}</span>
-                    {{- end }}
-                  </div>
-                  <div class="cv-entry-body">
-                    <div class="cv-entry-head">
-                      <h4 class="cv-entry-role">{{ .role }}</h4>
+
+              <div class="cv-side-block">
+                <h3 class="cv-sec-heading">{{ $ui.cv_sec_skills }}</h3>
+                <div class="cv-skill-bars">
+                  {{- range $cv.skills }}
+                  {{- $filled := .filled -}}
+                  {{- $color := .color -}}
+                  <div class="cv-skill-item">
+                    <div class="cv-skill-top">
+                      <span class="cv-skill-name">{{ .name }}</span>
+                      <span class="cv-skill-lvl">{{ .level }}</span>
                     </div>
-                    {{- if .points }}
-                    <ul class="cv-entry-points">
-                      {{- range .points }}
-                      <li>{{ . | safeHTML }}</li>
+                    <div class="cv-segments" aria-label="{{ .name }}: {{ .filled }} / 6">
+                      {{- range seq 1 6 }}
+                      <span class="cv-seg{{ if le . $filled }} {{ $color }}{{ end }}"></span>
                       {{- end }}
-                    </ul>
-                    {{- end }}
-                  </div>
-                </article>
-                {{- end }}
-              </div>
-            </div>
-
-            <div class="cv-timeline-group">
-              <div class="cv-group-bar">
-                <span class="spec-index">03.2</span>
-                <h3 class="cv-sec-heading"><span class="cv-sec-dot dot--blue"></span>{{ $ui.cv_sec_edu }}</h3>
-              </div>
-              <div class="cv-timeline-list">
-                {{- range $cv.education }}
-                <article class="cv-entry{{ if .color }} cv-entry--{{ .color }}{{ end }}">
-                  <div class="cv-entry-aside">
-                    <span class="cv-entry-date">{{ .date }}</span>
-                    <span class="cv-entry-org">{{ .org }}</span>
-                    {{- if .badge }}
-                    <span class="cv-badge cv-badge--{{ .color }}">{{ .badge }}</span>
-                    {{- end }}
-                  </div>
-                  <div class="cv-entry-body">
-                    <div class="cv-entry-head">
-                      <h4 class="cv-entry-role">{{ .role }}</h4>
                     </div>
-                    {{- if .points }}
-                    <ul class="cv-entry-points">
-                      {{- range .points }}
-                      <li>{{ . | safeHTML }}</li>
-                      {{- end }}
-                    </ul>
-                    {{- end }}
                   </div>
-                </article>
-                {{- end }}
+                  {{- end }}
+                </div>
               </div>
-            </div>
 
-            <div class="cv-sign-bar">
-              <div class="cv-sign-meta">
-                <span>{{ .Site.Params.location }}</span>
-                <span>{{ .Site.Params.email }}</span>
+              <div class="cv-side-block">
+                <h3 class="cv-sec-heading">{{ $ui.cv_sec_tech }}</h3>
+                <ul class="cv-bullet-list">
+                  {{- range $cv.tech_points }}
+                  <li>{{ . | safeHTML }}</li>
+                  {{- end }}
+                </ul>
               </div>
-              <div class="cv-sign-box">
-                <img src="/img/signature.png" width="140" height="52" loading="lazy" alt="{{ $ui.cv_sig_alt }}" />
-                <span class="cv-sign-label">Moritz Hammer</span>
+
+              <div class="cv-side-block">
+                <h3 class="cv-sec-heading">{{ $ui.cv_sec_workstyle }}</h3>
+                <ul class="cv-bullet-list">
+                  {{- range $cv.work_style }}
+                  <li>{{ . }}</li>
+                  {{- end }}
+                </ul>
+              </div>
+
+              <div class="cv-side-block">
+                <h3 class="cv-sec-heading">{{ $ui.cv_sec_quals }}</h3>
+                <ul class="cv-bullet-list">
+                  {{- range $cv.qualifications }}
+                  <li>{{ . | safeHTML }}</li>
+                  {{- end }}
+                </ul>
+              </div>
+            </aside>
+
+            <!-- RIGHT 8 COLUMNS: OPEN TABULAR SWISS TIMELINE -->
+            <div class="cv-main-col">
+              <div class="cv-group">
+                <h3 class="cv-group-heading">{{ $ui.cv_sec_exp }}</h3>
+                <div class="cv-timeline-list">
+                  {{- range $cv.experience }}
+                  <article class="cv-entry">
+                    <div class="cv-entry-aside">
+                      <span class="cv-entry-date">{{ .date }}</span>
+                      <span class="cv-entry-org">{{ .org }}</span>
+                      {{- if .badge }}
+                      <span class="cv-badge cv-badge--{{ .color }}">{{ .badge }}</span>
+                      {{- end }}
+                    </div>
+                    <div class="cv-entry-body">
+                      <h4 class="cv-entry-role">{{ .role }}</h4>
+                      {{- if .points }}
+                      <ul class="cv-entry-points">
+                        {{- range .points }}
+                        <li>{{ . | safeHTML }}</li>
+                        {{- end }}
+                      </ul>
+                      {{- end }}
+                    </div>
+                  </article>
+                  {{- end }}
+                </div>
+              </div>
+
+              <div class="cv-group">
+                <h3 class="cv-group-heading">{{ $ui.cv_sec_edu }}</h3>
+                <div class="cv-timeline-list">
+                  {{- range $cv.education }}
+                  <article class="cv-entry">
+                    <div class="cv-entry-aside">
+                      <span class="cv-entry-date">{{ .date }}</span>
+                      <span class="cv-entry-org">{{ .org }}</span>
+                      {{- if .badge }}
+                      <span class="cv-badge cv-badge--{{ .color }}">{{ .badge }}</span>
+                      {{- end }}
+                    </div>
+                    <div class="cv-entry-body">
+                      <h4 class="cv-entry-role">{{ .role }}</h4>
+                      {{- if .points }}
+                      <ul class="cv-entry-points">
+                        {{- range .points }}
+                        <li>{{ . | safeHTML }}</li>
+                        {{- end }}
+                      </ul>
+                      {{- end }}
+                    </div>
+                  </article>
+                  {{- end }}
+                </div>
+              </div>
+
+              <div class="cv-sign-bar">
+                <div class="cv-sign-meta">
+                  <span>{{ .Site.Params.location }}</span>
+                  <span>{{ .Site.Params.email }}</span>
+                </div>
+                <div class="cv-sign-box">
+                  <img src="/img/signature.png" width="140" height="52" loading="lazy" alt="{{ $ui.cv_sig_alt }}" />
+                  <span class="cv-sign-label">Moritz Hammer</span>
+                </div>
               </div>
             </div>
           </div>

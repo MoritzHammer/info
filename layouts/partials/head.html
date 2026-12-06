@@ -4,7 +4,7 @@
   {{- $ogAlt := .Site.Params.og_image_alt | default $title -}}
   {{- $ogLocale := .Site.Params.og_locale | default "de_DE" -}}
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>{{ $title }}</title>
   <meta name="description" content="{{ $desc }}" />
   {{- if .Params.noindex }}
@@ -18,7 +18,7 @@
   <link rel="alternate" hreflang="x-default" href="{{ "https://info.moritzhammer.org/" }}" />
   {{- end }}
   {{- end }}
-  <meta name="theme-color" content="#F2EFE9" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#F5F2EC" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#101113" media="(prefers-color-scheme: dark)" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Moritz Hammer" />
@@ -42,4 +42,4 @@
   <link rel="preload" href="/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/style.css?v=4" />
+  <link rel="stylesheet" href="/css/style.css?v=5" />

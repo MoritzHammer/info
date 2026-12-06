@@ -2,7 +2,7 @@
 title: "Datenschutzerklärung · Moritz Hammer"
 heading: "Datenschutzerklärung"
 eyebrow: "DSGVO · TDDDG · Transparenz"
-description: "Datenschutzhinweise für info.moritzhammer.org — lokal gehostete Schriften, keine Cookies, kein Tracking."
+description: "Datenschutzhinweise für info.moritzhammer.org: lokal gehostete Schriften, keine Cookies, kein Tracking."
 url: "/datenschutz/"
 layout: "legal"
 legal_kind: "privacy"

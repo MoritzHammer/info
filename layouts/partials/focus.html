@@ -1,31 +1,26 @@
       {{- $p := index .Site.Data (printf "profile_%s" .Site.Language.Lang) -}}
       {{- $ui := $p.ui -}}
-      <section class="love panel" id="schwerpunkte">
-        <div class="love-head">
-          <div class="love-title">
-            <p class="eyebrow">02 // {{ $ui.focus_eyebrow }}</p>
-            <h2>{{ $ui.focus_heading_1 }} {{ $ui.focus_heading_2 }}</h2>
+      <section class="section section--tinted focus-band" id="schwerpunkte">
+        <div class="wrap">
+          <div class="band-head">
+            <h2 class="serif-heading">{{ $ui.focus_heading_1 }} {{ $ui.focus_heading_2 }}</h2>
+            <a href="#kontakt" class="btn btn--primary">{{ $ui.focus_cta }}</a>
           </div>
-          <div class="love-cta-cell">
-            <a href="#kontakt" class="pill pill--ink">{{ $ui.focus_cta }} →</a>
-          </div>
-        </div>
 
-        <div class="focus-grid">
-          {{- range $p.focus_cards }}
-          <article class="focus-card focus-card--{{ .color }}">
-            <div class="focus-card-top">
-              <span class="focus-tag">
-                <span class="highlight-geom geom--{{ .color }}" aria-hidden="true"></span>
-                {{ .tag }}
-              </span>
-              <span class="focus-org">{{ .org }}</span>
-            </div>
-            <div class="focus-card-body">
+          <div class="focus-matrix">
+            {{- range $p.focus_cards }}
+            <article class="focus-item">
+              <div class="focus-meta">
+                <span class="focus-tag">
+                  <span class="geom geom--{{ .color }}" aria-hidden="true"></span>
+                  {{ .tag }}
+                </span>
+                <span class="focus-org">{{ .org }}</span>
+              </div>
               <h3 class="focus-title">{{ .title }}</h3>
               <p class="focus-body">{{ .body }}</p>
-            </div>
-          </article>
-          {{- end }}
+            </article>
+            {{- end }}
+          </div>
         </div>
       </section>

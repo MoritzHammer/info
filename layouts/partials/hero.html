@@ -1,85 +1,68 @@
       {{- $p := index .Site.Data (printf "profile_%s" .Site.Language.Lang) -}}
       {{- $hero := $p.hero -}}
-      {{- $lang := .Site.Language.Lang -}}
+      {{- $ui := $p.ui -}}
       <section class="hero">
-        <div class="hero-grid">
-          <!-- LEFT 8 COLUMNS: TYPOGRAPHIC ARCHITECTURE & SPECIFICATION -->
-          <div class="hero-main">
-            <div class="hero-spec-bar">
-              <span class="spec-index">00 // {{ if eq $lang "en" }}SPECIFICATION &amp; PROFILE{{ else }}SPEZIFIKATION &amp; PROFIL{{ end }}</span>
-              <p class="status">
-                <span class="dot" aria-hidden="true"></span>
-                {{ $hero.status }}
-              </p>
-            </div>
-
-            <div class="hero-headline-box">
+        <div class="wrap">
+          <div class="hero-split">
+            <!-- LEFT 7 COLUMNS: TYPOGRAPHIC HIERARCHY & DIRECT ACTIONS -->
+            <div class="hero-main">
               <h1 class="headline">
                 <span>{{ $hero.line1 }}</span>
                 <span>{{ $hero.line2 }}</span>
-                <span class="last">
-                  <em id="rotating-phrase" data-phrases='{{ $hero.phrases | jsonify }}'>{{ $hero.phrase_initial }}</em>
-                </span>
+                <span class="last"><em>{{ $hero.phrase_initial }}</em></span>
               </h1>
-            </div>
 
-            <dl class="meta">
-              {{- range $idx, $m := $hero.meta }}
-              <div class="meta-cell">
-                <dt><span class="meta-idx">0{{ add $idx 1 }}</span> {{ $m.label }}</dt>
-                <dd>{{ $m.value }}</dd>
-              </div>
-              {{- end }}
-            </dl>
+              <p class="hero-intro">{{ $hero.intro }}</p>
 
-            <div class="hero-intro-bar">
-              <p class="hero-intro-copy">{{ $hero.intro }}</p>
               <div class="actions">
-                <a href="#lebenslauf" class="pill pill--ink">{{ $hero.cta_primary }} ↓</a>
-                <a class="text-link" href="#werdegang">
-                  {{ $hero.cta_secondary }} <span aria-hidden="true">→</span>
-                </a>
+                <a href="#lebenslauf" class="btn btn--primary">{{ $hero.cta_primary }}</a>
+                <a class="text-link" href="#werdegang">{{ $hero.cta_secondary }}</a>
               </div>
             </div>
+
+            <!-- RIGHT 5 COLUMNS: INTERACTIVE BAUHAUS FARBLICHTSPIEL CANVAS -->
+            <aside class="hero-stage" aria-label="Bauhaus Farblichtspiel">
+              <div class="sky" id="bauhaus-stage">
+                <div class="stage-axes" aria-hidden="true">
+                  <span class="axis-line axis-h"></span>
+                  <span class="axis-line axis-v"></span>
+                  <span class="axis-ring"></span>
+                  <span class="axis-ring axis-ring--inner"></span>
+                  <span class="axis-label axis-label--n">90°</span>
+                  <span class="axis-label axis-label--e">0°</span>
+                  <span class="axis-label axis-label--s">270°</span>
+                  <span class="axis-label axis-label--w">180°</span>
+                </div>
+
+                <div class="celestial-body" id="celestial-body" aria-hidden="true">
+                  <span class="cmy-sphere sphere-yellow" id="sphere-yellow" data-sphere="yellow"></span>
+                  <span class="cmy-sphere sphere-cyan sphere-blue" id="sphere-cyan" data-sphere="blue"></span>
+                  <span class="cmy-sphere sphere-magenta sphere-red" id="sphere-magenta" data-sphere="red"></span>
+                </div>
+              </div>
+
+              <div class="stage-foot">
+                <span class="stage-meta">
+                  <span class="cap-dots" aria-hidden="true">
+                    <span class="cap-dot dot--red"></span>
+                    <span class="cap-dot dot--blue"></span>
+                    <span class="cap-dot dot--yellow"></span>
+                  </span>
+                  <span>{{ $hero.caption }}</span>
+                </span>
+                <button type="button" class="stage-reset-btn" id="stage-reset" hidden>{{ $ui.stage_reset }}</button>
+              </div>
+            </aside>
           </div>
 
-          <!-- RIGHT 4 COLUMNS: INTERACTIVE BAUHAUS FARBLICHTSPIEL STAGE (0°/90° AXES, ZERO TEXT OVERLAP) -->
-          <aside class="hero-stage" aria-label="Bauhaus Farblichtspiel">
-            <div class="stage-head">
-              <span class="spec-index">FIG. 01 // FARBLICHTSPIEL</span>
-              <span class="stage-coords" id="stage-coords">0° · 90° // M 1:1</span>
+          <!-- CLEAN 4-COLUMN HORIZONTAL SPECIFICATION STRIP -->
+          <dl class="meta-strip">
+            {{- range $hero.meta }}
+            <div class="meta-cell">
+              <dt>{{ .label }}</dt>
+              <dd>{{ .value }}</dd>
             </div>
-
-            <div class="sky" id="bauhaus-stage" aria-hidden="true">
-              <!-- Fine 0° / 90° Bauhaus Construction Axes & Compass Ring -->
-              <div class="stage-axes">
-                <span class="axis-line axis-h"></span>
-                <span class="axis-line axis-v"></span>
-                <span class="axis-ring"></span>
-                <span class="axis-ring axis-ring--inner"></span>
-                <span class="axis-label axis-label--n">90°</span>
-                <span class="axis-label axis-label--e">0°</span>
-                <span class="axis-label axis-label--s">270°</span>
-                <span class="axis-label axis-label--w">180°</span>
-              </div>
-
-              <div class="celestial-body" id="celestial-body">
-                <span class="cmy-sphere sphere-yellow" id="sphere-yellow" data-sphere="yellow" title="Bauhaus-Gelb"></span>
-                <span class="cmy-sphere sphere-cyan sphere-blue" id="sphere-cyan" data-sphere="blue" title="Kobaltblau"></span>
-                <span class="cmy-sphere sphere-magenta sphere-red" id="sphere-magenta" data-sphere="red" title="Signalrot"></span>
-              </div>
-            </div>
-
-            <div class="stage-foot">
-              <p class="sky-note">
-                <span class="cap-dots" aria-hidden="true">
-                  <span class="cap-dot dot--red"></span>
-                  <span class="cap-dot dot--blue"></span>
-                  <span class="cap-dot dot--yellow"></span>
-                </span>
-                <span id="sky-caption">{{ $hero.caption }}</span>
-              </p>
-            </div>
-          </aside>
+            {{- end }}
+          </dl>
         </div>
       </section>

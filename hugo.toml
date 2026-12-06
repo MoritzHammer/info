@@ -10,11 +10,11 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
     weight = 1
     title = "Moritz Hammer · Anwendungsentwickler (C# / .NET & AL)"
     [languages.de.params]
-      description = "Moritz Hammer — Anwendungsentwickler bei Axians Infoma (C# / .NET & AL) und Staatlich geprüfter Techniker für Informationstechnik aus der Region Stuttgart."
+      description = "Moritz Hammer, Anwendungsentwickler bei Axians Infoma (C# / .NET & AL) und Staatlich geprüfter Techniker für Informationstechnik aus der Region Stuttgart."
       location = "Region Stuttgart"
       og_locale = "de_DE"
       og_image = "/og-card.png"
-      og_image_alt = "Moritz Hammer — Anwendungsentwickler für C# / .NET & AL aus der Region Stuttgart"
+      og_image_alt = "Moritz Hammer, Anwendungsentwickler für C# / .NET & AL aus der Region Stuttgart"
       imprint_path = "/impressum/"
       privacy_path = "/datenschutz/"
 
@@ -24,11 +24,11 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
     weight = 2
     title = "Moritz Hammer · Application Developer (C# / .NET & AL)"
     [languages.en.params]
-      description = "Moritz Hammer — Application Developer at Axians Infoma (C# / .NET & AL) and State-Certified IT Technician from the Stuttgart Region, Germany."
+      description = "Moritz Hammer, Application Developer at Axians Infoma (C# / .NET & AL) and State-Certified IT Technician from the Stuttgart Region, Germany."
       location = "Stuttgart Region, Germany"
       og_locale = "en_US"
       og_image = "/og-card-en.png"
-      og_image_alt = "Moritz Hammer — Application Developer for C# / .NET & AL from the Stuttgart Region"
+      og_image_alt = "Moritz Hammer, Application Developer for C# / .NET & AL from the Stuttgart Region"
       imprint_path = "/en/imprint/"
       privacy_path = "/en/privacy/"
 
