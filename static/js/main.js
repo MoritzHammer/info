@@ -1,4 +1,4 @@
-// ─── 1. SINGLE-RUN HERO ENTRANCE (RESPECTS REDUCED MOTION) ───
+// ─── 1. EINMALIGER AUFBAU DES HERO-ZEICHENS (NICHT BEI REDUZIERTER BEWEGUNG) ───
 (function () {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -11,20 +11,21 @@
       sessionStorage.setItem('mh_intro_seen', '1');
     } catch (e) {}
 
+    // Einmaliger Aufbau des Zeichens auf der Startseite (DESIGN.md 7: einzige Bewegung ohne Nutzeraktion)
     var ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
     var pairs = [
-      ['sphere-yellow', 'translate3d(0px, -28px, 0) scale(0.88)'],
-      ['sphere-cyan',   'translate3d(-28px, 20px, 0) scale(0.88)'],
-      ['sphere-magenta','translate3d(28px, 20px, 0) scale(0.88)']
+      ['sphere-yellow', 'translate3d(0px, -24px, 0) scale(0.9)'],
+      ['sphere-blue',   'translate3d(-24px, 18px, 0) scale(0.9)'],
+      ['sphere-red',    'translate3d(24px, 18px, 0) scale(0.9)']
     ];
 
-    pairs.forEach(function (pair) {
+    pairs.forEach(function (pair, i) {
       var el = document.getElementById(pair[0]);
       if (el && el.animate) {
         el.animate([
           { transform: pair[1] },
           { transform: 'translate3d(0px, 0px, 0) scale(1)' }
-        ], { duration: 820, easing: ease });
+        ], { duration: 480, delay: i * 70, easing: ease, fill: 'backwards' });
       }
     });
   }
@@ -36,7 +37,7 @@
   }
 })();
 
-// ─── 2. STICKY HEADER, ACCESSIBLE MOBILE DRAWER & LANGUAGE PREFERENCE ───
+// ─── 2. KOPFZEILE, MENÜ UND SPRACHWAHL ───
 (function () {
   var header = document.getElementById('main-nav');
   if (header) {
@@ -90,9 +91,15 @@
         menuBtn.focus();
       }
     });
+
+    // Menü gibt es nur bis 960 px: beim Wechsel auf Desktop schließen
+    var desktopMq = window.matchMedia('(min-width: 961px)');
+    var onDesktop = function () { if (desktopMq.matches) setMenuOpen(false); };
+    if (desktopMq.addEventListener) desktopMq.addEventListener('change', onDesktop);
+    else if (desktopMq.addListener) desktopMq.addListener(onDesktop);
   }
 
-  // Remember chosen language & preserve hash anchor when switching DE/EN
+  // Sprachwahl merken und beim Wechsel den Abschnitt (Anker) behalten
   document.querySelectorAll('[data-lang-link]').forEach(function (link) {
     link.addEventListener('click', function (e) {
       var targetLang = link.getAttribute('data-lang-link');
@@ -110,40 +117,70 @@
   });
 })();
 
-// ─── 3. DAY / NIGHT SWITCH & INTERACTIVE BAUHAUS FARBLICHTSPIEL STAGE ───
-function syncThemeButtons(night) {
-  ['btn-day', 'btn-day-mob'].forEach(function (id) {
-    var b = document.getElementById(id);
-    if (b) b.setAttribute('aria-pressed', String(!night));
-  });
-  ['btn-night', 'btn-night-mob'].forEach(function (id) {
-    var b = document.getElementById(id);
-    if (b) b.setAttribute('aria-pressed', String(night));
+// ─── 3. TAG / NACHT / SYSTEM UND FARBLICHTSPIEL ───
+// mh_theme: "day" oder "night" = eigene Wahl, fehlt = System. Gleiche Regel wie theme-boot.js
+// und MoritzHammer/library, damit beide Seiten unter derselben Domain gleich aussehen.
+var THEME_COLORS = { day: '#F5F2EC', night: '#101113' };
+var systemDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+function readThemePref() {
+  var v = null;
+  try { v = localStorage.getItem('mh_theme'); } catch (e) {}
+  return v === 'day' || v === 'night' ? v : 'system';
+}
+
+function applyTheme(pref) {
+  var night = pref === 'night' || (pref === 'system' && !!systemDark && systemDark.matches);
+  var root = document.documentElement;
+  root.classList.toggle('is-night', night);
+  root.setAttribute('data-theme-pref', pref);
+
+  // Adressleiste: bei eigener Wahl fest, sonst wieder dem System überlassen
+  var metas = document.querySelectorAll('meta[name="theme-color"]');
+  for (var i = 0; i < metas.length; i++) {
+    var m = metas[i];
+    if (pref === 'system') {
+      var media = m.getAttribute('media') || '';
+      m.setAttribute('content', media.indexOf('dark') >= 0 ? THEME_COLORS.night : THEME_COLORS.day);
+    } else {
+      m.setAttribute('content', night ? THEME_COLORS.night : THEME_COLORS.day);
+    }
+  }
+
+  document.querySelectorAll('[data-mode-btn]').forEach(function (b) {
+    b.setAttribute('aria-pressed', String(b.getAttribute('data-mode-btn') === pref));
   });
 }
 
-function setNightMode(night) {
-  document.body.classList.toggle('is-night', night);
-  syncThemeButtons(night);
+function setThemePref(pref) {
   try {
-    localStorage.setItem('mh_theme', night ? 'night' : 'day');
+    if (pref === 'system') localStorage.removeItem('mh_theme');
+    else localStorage.setItem('mh_theme', pref);
   } catch (e) {}
+  applyTheme(pref);
 }
 
 (function () {
-  try {
-    if (localStorage.getItem('mh_theme') === 'night') {
-      setNightMode(true);
-    }
-  } catch (e) {}
+  applyTheme(readThemePref());
 
-  ['btn-day', 'btn-day-mob'].forEach(function (id) {
-    var b = document.getElementById(id);
-    if (b) b.addEventListener('click', function () { setNightMode(false); });
+  // Ein Handler für alle Umschalter (Kopf und Menü bleiben synchron)
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-mode-btn]') : null;
+    if (btn) setThemePref(btn.getAttribute('data-mode-btn'));
   });
-  ['btn-night', 'btn-night-mob'].forEach(function (id) {
-    var b = document.getElementById(id);
-    if (b) b.addEventListener('click', function () { setNightMode(true); });
+
+  // Systemwechsel live übernehmen, solange keine eigene Wahl besteht
+  if (systemDark) {
+    var onSystemChange = function () {
+      if (readThemePref() === 'system') applyTheme('system');
+    };
+    if (systemDark.addEventListener) systemDark.addEventListener('change', onSystemChange);
+    else if (systemDark.addListener) systemDark.addListener(onSystemChange);
+  }
+
+  // Wahl in einem anderen Tab (oder in der Bibliothek) übernehmen
+  window.addEventListener('storage', function (e) {
+    if (e.key === 'mh_theme' || e.key === null) applyTheme(readThemePref());
   });
 
   var resetBtn = document.getElementById('stage-reset');
@@ -176,7 +213,7 @@ function setNightMode(night) {
     var dragging = false, startX = 0, startY = 0;
 
     sphere.addEventListener('pointerdown', function (e) {
-      if (e.pointerType === 'touch') return; // Keep touch scroll fluid on phones
+      if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return; // Finger scrollt weiter die Seite
       dragging = true;
       startX = e.clientX - offsets[idx].x;
       startY = e.clientY - offsets[idx].y;
@@ -206,7 +243,7 @@ function setNightMode(night) {
   });
 })();
 
-// ─── 4. MULTI-ZONE STUDIO CLOCK ───
+// ─── 4. UHR MIT ZEITZONEN ───
 (function () {
   var hm = document.getElementById('clock-hm');
   var off = document.getElementById('clock-off');
@@ -246,7 +283,7 @@ function setNightMode(night) {
   setInterval(tick, 15000);
 })();
 
-// ─── 5. ANTI-HARVESTER LEGAL CONTACT HYDRATION ───
+// ─── 5. SCHUTZ DER KONTAKTDATEN AUF DEN RECHTLICHEN SEITEN ───
 (function () {
   function decodeB64(str) {
     if (!str) return '';
@@ -274,4 +311,48 @@ function setNightMode(night) {
       el.setAttribute('href', 'mailto:' + addr);
     }
   });
+})();
+
+// ─── 6. AKTIVER ABSCHNITT IN KOPF-TABS UND UNTERER LEISTE ───
+(function () {
+  var links = [].slice.call(document.querySelectorAll('[data-section]'));
+  if (!links.length) return;
+  var ids = [];
+  links.forEach(function (a) {
+    var id = a.getAttribute('data-section');
+    if (ids.indexOf(id) === -1) ids.push(id);
+  });
+  var sections = ids.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  if (!sections.length) return; // Unterseiten: nichts markieren
+
+  var current = null;
+  var ticking = false;
+
+  function setActive(id) {
+    if (id === current) return;
+    current = id;
+    links.forEach(function (a) {
+      if (a.getAttribute('data-section') === id) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  }
+
+  function update() {
+    ticking = false;
+    var line = window.innerHeight * 0.38;
+    var active = null;
+    sections.forEach(function (sec) {
+      if (sec.getBoundingClientRect().top <= line) active = sec.id;
+    });
+    // Ganz unten ist immer der letzte Abschnitt (Kontakt) aktiv, auch wenn er kurz ist
+    var doc = document.documentElement;
+    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 4) active = sections[sections.length - 1].id;
+    setActive(active);
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  window.addEventListener('resize', update, { passive: true });
+  update();
 })();

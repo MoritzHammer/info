@@ -19,7 +19,7 @@
                 {{- end }}
               </ul>
 
-              <a href="{{ .Site.Params.github }}" target="_blank" rel="noopener" class="btn btn--outline">{{ $ui.team_cta }}</a>
+              <a href="{{ .Site.Params.github }}" target="_blank" rel="noopener" class="btn btn--outline" title="{{ $ui.team_cta }}">{{ $ui.team_cta }} <span aria-hidden="true">↗</span></a>
             </aside>
 
             <!-- RIGHT 8 COLUMNS: FOUR CLEAN HORIZONTAL SPLIT ROWS -->
@@ -27,7 +27,7 @@
               <!-- Row 1: Axians Infoma -->
               <article class="work-row">
                 <div class="work-plate" aria-hidden="true">
-                  <svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+                  <svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg" focusable="false">
                     <rect class="svg-bg" width="240" height="160" fill="#EAE5DC"/>
                     <line class="svg-rule" x1="0" y1="80" x2="240" y2="80" stroke="#111111" stroke-opacity="0.18" stroke-width="1"/>
                     <line class="svg-rule" x1="120" y1="0" x2="120" y2="160" stroke="#111111" stroke-opacity="0.18" stroke-width="1"/>
@@ -38,7 +38,7 @@
                 </div>
                 <div class="work-copy">
                   <span class="meta-label">{{ $t0.chip }}</span>
-                  <h3>{{ $t0.title }}</h3>
+                  <h3 class="work-title">{{ $t0.title }}</h3>
                   <p>{{ $t0.desc | safeHTML }}</p>
                 </div>
               </article>
@@ -46,7 +46,7 @@
               <!-- Row 2: Techniker für Informationstechnik -->
               <article class="work-row">
                 <div class="work-plate" aria-hidden="true">
-                  <svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+                  <svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg" focusable="false">
                     <rect class="svg-bg" width="240" height="160" fill="#EAE5DC"/>
                     <line class="svg-rule" x1="0" y1="80" x2="240" y2="80" stroke="#111111" stroke-opacity="0.18" stroke-width="1"/>
                     <line class="svg-rule" x1="120" y1="0" x2="120" y2="160" stroke="#111111" stroke-opacity="0.18" stroke-width="1"/>
@@ -58,7 +58,7 @@
                 </div>
                 <div class="work-copy">
                   <span class="meta-label">{{ $t1.chip }}</span>
-                  <h3>{{ $t1.title }}</h3>
+                  <h3 class="work-title">{{ $t1.title }}</h3>
                   <p>{{ $t1.desc | safeHTML }}</p>
                 </div>
               </article>
@@ -66,7 +66,7 @@
               <!-- Row 3: Balluff GmbH -->
               <article class="work-row">
                 <div class="work-plate" aria-hidden="true">
-                  <svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+                  <svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg" focusable="false">
                     <rect class="svg-bg" width="240" height="160" fill="#EAE5DC"/>
                     <line class="svg-rule" x1="0" y1="80" x2="240" y2="80" stroke="#111111" stroke-opacity="0.18" stroke-width="1"/>
                     <line class="svg-rule" x1="120" y1="0" x2="120" y2="160" stroke="#111111" stroke-opacity="0.18" stroke-width="1"/>
@@ -77,7 +77,7 @@
                 </div>
                 <div class="work-copy">
                   <span class="meta-label">{{ $t2.chip }}</span>
-                  <h3>{{ $t2.title }}</h3>
+                  <h3 class="work-title">{{ $t2.title }}</h3>
                   <p>{{ $t2.desc | safeHTML }}</p>
                 </div>
               </article>
@@ -85,12 +85,12 @@
               <!-- Row 4: Docker & Homelab -->
               <article class="work-row">
                 <div class="work-plate" aria-hidden="true">
-                  <svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+                  <svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg" focusable="false">
                     <rect class="svg-bg" width="240" height="160" fill="#EAE5DC"/>
                     <line class="svg-rule" x1="0" y1="80" x2="240" y2="80" stroke="#111111" stroke-opacity="0.18" stroke-width="1"/>
                     <line class="svg-rule" x1="120" y1="0" x2="120" y2="160" stroke="#111111" stroke-opacity="0.18" stroke-width="1"/>
-                    <circle cx="120" cy="80" r="54" fill="none" stroke="#1858C8" stroke-width="1.5"/>
-                    <circle cx="120" cy="80" r="34" fill="none" stroke="#D92B2B" stroke-width="1.5"/>
+                    <circle class="svg-ring svg-ring--blue" cx="120" cy="80" r="54" fill="none" stroke="#1858C8" stroke-width="1.5"/>
+                    <circle class="svg-ring svg-ring--red" cx="120" cy="80" r="34" fill="none" stroke="#D92B2B" stroke-width="1.5"/>
                     <circle class="svg-mix" cx="120" cy="68" r="16" fill="#F2B705"/>
                     <circle class="svg-mix" cx="109" cy="88" r="16" fill="#1858C8"/>
                     <circle class="svg-mix" cx="131" cy="88" r="16" fill="#D92B2B"/>
@@ -98,7 +98,7 @@
                 </div>
                 <div class="work-copy">
                   <span class="meta-label">{{ $t3.chip }}</span>
-                  <h3>{{ $t3.title }}</h3>
+                  <h3 class="work-title">{{ $t3.title }}</h3>
                   <p>{{ $t3.desc | safeHTML }}</p>
                 </div>
               </article>

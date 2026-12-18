@@ -3,8 +3,11 @@
       <section class="section section--tinted focus-band" id="schwerpunkte">
         <div class="wrap">
           <div class="band-head">
-            <h2 class="serif-heading">{{ $ui.focus_heading_1 }} {{ $ui.focus_heading_2 }}</h2>
-            <a href="#kontakt" class="btn btn--primary">{{ $ui.focus_cta }}</a>
+            <div class="band-head-titles">
+              <h2 class="section-title">{{ $ui.focus_title }}</h2>
+              <p class="lead-serif">{{ $ui.focus_heading_1 }} {{ $ui.focus_heading_2 }}</p>
+            </div>
+            <a href="#kontakt" class="btn btn--outline" title="{{ $ui.focus_cta }}">{{ $ui.focus_cta }}</a>
           </div>
 
           <div class="focus-matrix">

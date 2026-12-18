@@ -15,13 +15,13 @@
               <p class="hero-intro">{{ $hero.intro }}</p>
 
               <div class="actions">
-                <a href="#lebenslauf" class="btn btn--primary">{{ $hero.cta_primary }}</a>
-                <a class="text-link" href="#werdegang">{{ $hero.cta_secondary }}</a>
+                <a href="#lebenslauf" class="btn btn--primary" title="{{ $hero.cta_primary }}">{{ $hero.cta_primary }}</a>
+                <a class="text-link" href="#werdegang" title="{{ $hero.cta_secondary }}">{{ $hero.cta_secondary }}</a>
               </div>
             </div>
 
             <!-- RIGHT 5 COLUMNS: INTERACTIVE BAUHAUS FARBLICHTSPIEL CANVAS -->
-            <aside class="hero-stage" aria-label="Bauhaus Farblichtspiel">
+            <aside class="hero-stage" aria-label="{{ $hero.caption }}">
               <div class="sky" id="bauhaus-stage">
                 <div class="stage-axes" aria-hidden="true">
                   <span class="axis-line axis-h"></span>
@@ -36,8 +36,8 @@
 
                 <div class="celestial-body" id="celestial-body" aria-hidden="true">
                   <span class="cmy-sphere sphere-yellow" id="sphere-yellow" data-sphere="yellow"></span>
-                  <span class="cmy-sphere sphere-cyan sphere-blue" id="sphere-cyan" data-sphere="blue"></span>
-                  <span class="cmy-sphere sphere-magenta sphere-red" id="sphere-magenta" data-sphere="red"></span>
+                  <span class="cmy-sphere sphere-blue" id="sphere-blue" data-sphere="blue"></span>
+                  <span class="cmy-sphere sphere-red" id="sphere-red" data-sphere="red"></span>
                 </div>
               </div>
 
@@ -49,8 +49,9 @@
                     <span class="cap-dot dot--yellow"></span>
                   </span>
                   <span>{{ $hero.caption }}</span>
+                  <span class="stage-hint">{{ $ui.stage_hint }}</span>
                 </span>
-                <button type="button" class="stage-reset-btn" id="stage-reset" hidden>{{ $ui.stage_reset }}</button>
+                <button type="button" class="btn btn--outline btn--sm stage-reset-btn" id="stage-reset" title="{{ $ui.stage_reset }}" hidden>{{ $ui.stage_reset }}</button>
               </div>
             </aside>
           </div>

@@ -5,7 +5,7 @@
         <div class="wrap">
           <div class="band-head">
             <h2 class="section-title">{{ $ui.cv_heading }}</h2>
-            <a href="{{ .Site.Params.cv_url }}" download="Moritz_Hammer_Lebenslauf.pdf" class="btn btn--primary" id="cv-section-download-btn">{{ $ui.cv_download }}</a>
+            <a href="{{ .Site.Params.cv_url }}" download="Moritz_Hammer_Lebenslauf.pdf" class="btn btn--outline" id="cv-section-download-btn" title="{{ $ui.cv_download }}">{{ $ui.cv_download }}</a>
           </div>
 
           <div class="split-4-8 cv-split">
@@ -26,7 +26,7 @@
                 <ul class="cv-data-list">
                   <li>
                     <span class="cv-data-label">{{ $ui.cv_lbl_email }}</span>
-                    <a class="cv-data-val" href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>
+                    <a class="cv-data-val" href="mailto:{{ .Site.Params.email }}" title="{{ $ui.cv_lbl_email }}">{{ .Site.Params.email }}</a>
                   </li>
                   <li>
                     <span class="cv-data-label">{{ $ui.cv_lbl_region }}</span>
@@ -34,7 +34,7 @@
                   </li>
                   <li>
                     <span class="cv-data-label">{{ $ui.cv_lbl_profiles }}</span>
-                    <a class="cv-data-val" href="{{ .Site.Params.github }}" target="_blank" rel="noopener">github.com/MoritzHammer</a>
+                    <a class="cv-data-val" href="{{ .Site.Params.github }}" target="_blank" rel="noopener" title="GitHub">github.com/MoritzHammer <span aria-hidden="true">↗</span></a>
                   </li>
                 </ul>
               </div>
@@ -50,7 +50,7 @@
                       <span class="cv-skill-name">{{ .name }}</span>
                       <span class="cv-skill-lvl">{{ .level }}</span>
                     </div>
-                    <div class="cv-segments" aria-label="{{ .name }}: {{ .filled }} / 6">
+                    <div class="cv-segments" role="img" aria-label="{{ .name }}: {{ .filled }} / 6">
                       {{- range seq 1 6 }}
                       <span class="cv-seg{{ if le . $filled }} {{ $color }}{{ end }}"></span>
                       {{- end }}
