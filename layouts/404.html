@@ -3,27 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>404 · Seite nicht gefunden · Moritz Hammer</title>
+  <title>404: Seite nicht gefunden, Moritz Hammer</title>
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#F5F2EC" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#101113" media="(prefers-color-scheme: dark)" />
+  <script src="/js/theme-boot.js?v=6"></script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="/css/style.css?v=5" />
+  <link rel="stylesheet" href="/css/style.css?v=6" />
 </head>
 <body class="error-page">
-  <main class="error-card">
+  <main class="error-card" id="main">
     <div class="error-cmy" aria-hidden="true">
       <span class="cmy-sphere sphere-yellow"></span>
-      <span class="cmy-sphere sphere-cyan sphere-blue"></span>
-      <span class="cmy-sphere sphere-magenta sphere-red"></span>
+      <span class="cmy-sphere sphere-blue"></span>
+      <span class="cmy-sphere sphere-red"></span>
     </div>
-    <p class="meta-label">HTTP 404</p>
-    <h1 class="section-title">Seite nicht gefunden.</h1>
-    <p class="error-copy">Die angeforderte Adresse existiert nicht oder wurde verschoben. / The requested page does not exist.</p>
+    <p class="meta-label">Fehler 404</p>
+    <h1 class="section-title">Nicht gefunden</h1>
+    <p class="error-copy">Diese Adresse gibt es nicht oder sie wurde verschoben.</p>
+    <p class="error-copy" lang="en">This page does not exist or has moved.</p>
     <div class="error-actions">
-      <a href="/" class="btn btn--primary">← Zur Startseite (DE)</a>
-      <a href="/en/" class="btn btn--outline">← Back to Home (EN)</a>
+      <a href="/" class="btn btn--primary" title="Startseite"><span aria-hidden="true">←</span> Startseite</a>
+      <a href="/en/" class="btn btn--outline" lang="en" title="Home (English)"><span aria-hidden="true">←</span> Home (English)</a>
     </div>
   </main>
-  <script src="/js/main.js?v=5" defer></script>
+  <script src="/js/main.js?v=6" defer></script>
 </body>
 </html>

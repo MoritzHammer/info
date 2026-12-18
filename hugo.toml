@@ -8,7 +8,7 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
     languageCode = "de-DE"
     languageName = "DE"
     weight = 1
-    title = "Moritz Hammer · Anwendungsentwickler (C# / .NET & AL)"
+    title = "Moritz Hammer: Anwendungsentwickler (C# / .NET & AL)"
     [languages.de.params]
       description = "Moritz Hammer, Anwendungsentwickler bei Axians Infoma (C# / .NET & AL) und Staatlich geprüfter Techniker für Informationstechnik aus der Region Stuttgart."
       location = "Region Stuttgart"
@@ -22,7 +22,7 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
     languageCode = "en-US"
     languageName = "EN"
     weight = 2
-    title = "Moritz Hammer · Application Developer (C# / .NET & AL)"
+    title = "Moritz Hammer: Application Developer (C# / .NET & AL)"
     [languages.en.params]
       description = "Moritz Hammer, Application Developer at Axians Infoma (C# / .NET & AL) and State-Certified IT Technician from the Stuttgart Region, Germany."
       location = "Stuttgart Region, Germany"

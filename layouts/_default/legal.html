@@ -16,23 +16,19 @@
   <main id="main">
     <article class="section legal-section">
       <div class="wrap">
-        <div class="legal-head">
-          <div class="legal-head-copy">
+        <a class="detail-back" href="{{ .Site.Home.RelPermalink }}" title="{{ $ui.legal_back }}"><span aria-hidden="true">←</span> {{ $ui.legal_back }}</a>
+        <div class="page-head legal-head">
+          <div class="page-head-titles">
+            <p class="meta-label">{{ $ui.legal_updated }}: {{ $updated }}</p>
             <h1 class="section-title">{{ .Params.heading }}</h1>
-            <p class="legal-meta">
-              <span>{{ if eq $lang "en" }}noindex · Bot-protected{{ else }}noindex · Bot-geschützt{{ end }}</span>
-              <span aria-hidden="true">·</span>
-              <span>{{ $ui.legal_updated }}: {{ $updated }}</span>
-            </p>
           </div>
-          <a href="{{ .Site.Home.RelPermalink }}" class="btn btn--outline">{{ $ui.legal_back }}</a>
         </div>
 
         <div class="legal-body">
           {{- if eq $kind "imprint" -}}
             {{- if eq $lang "en" -}}
             <section class="legal-sec">
-              <h2>Information Pursuant to § 5 DDG (German Digital Services Act)</h2>
+              <h2 class="legal-title">Information Pursuant to § 5 DDG (German Digital Services Act)</h2>
               <div class="legal-protected-card">
                 <p>
                   <strong data-mh-b64="{{ $legal.name | base64Encode }}"></strong><br />
@@ -47,7 +43,7 @@
             </section>
 
             <section class="legal-sec">
-              <h2>Contact</h2>
+              <h2 class="legal-title">Contact</h2>
               <div class="legal-protected-card">
                 <p>
                   Email: <a class="text-link" data-mh-mail-u="{{ $legal.email_user | base64Encode }}" data-mh-mail-d="{{ $legal.email_domain | base64Encode }}" href="#">…</a>
@@ -60,7 +56,7 @@
             </section>
 
             <section class="legal-sec">
-              <h2>Person Responsible for Content (§ 18 (2) MStV)</h2>
+              <h2 class="legal-title">Person Responsible for Content (§ 18 (2) MStV)</h2>
               <p>
                 <span data-mh-b64="{{ $legal.responsible_ddg | base64Encode }}"></span>
                 (address as listed above).
@@ -68,7 +64,7 @@
             </section>
 
             <section class="legal-sec">
-              <h2>Purpose of This Website</h2>
+              <h2 class="legal-title">Purpose of This Website</h2>
               <p>
                 This website is a personal portfolio and online curriculum vitae presenting professional background,
                 qualifications, and self-hosted technical projects. No commercial goods or paid services are offered here.
@@ -76,7 +72,7 @@
             </section>
 
             <section class="legal-sec">
-              <h2>Liability for Content &amp; External Links</h2>
+              <h2 class="legal-title">Liability for Content &amp; External Links</h2>
               <p>
                 The contents of this site were created with great care. However, no guarantee can be given for accuracy,
                 completeness, or timeliness. External links (such as GitHub or LinkedIn) lead to third-party content over
@@ -85,7 +81,7 @@
             </section>
 
             <section class="legal-sec">
-              <h2>Copyright</h2>
+              <h2 class="legal-title">Copyright</h2>
               <p>
                 All original texts, layouts, and graphics created on this site are subject to German copyright law.
                 Reproduction or distribution beyond statutory limits requires prior written consent.
@@ -93,7 +89,7 @@
             </section>
             {{- else -}}
             <section class="legal-sec">
-              <h2>Angaben gemäß § 5 DDG</h2>
+              <h2 class="legal-title">Angaben gemäß § 5 DDG</h2>
               <div class="legal-protected-card">
                 <p>
                   <strong data-mh-b64="{{ $legal.name | base64Encode }}"></strong><br />
@@ -108,7 +104,7 @@
             </section>
 
             <section class="legal-sec">
-              <h2>Kontakt</h2>
+              <h2 class="legal-title">Kontakt</h2>
               <div class="legal-protected-card">
                 <p>
                   E-Mail: <a class="text-link" data-mh-mail-u="{{ $legal.email_user | base64Encode }}" data-mh-mail-d="{{ $legal.email_domain | base64Encode }}" href="#">…</a>
@@ -121,7 +117,7 @@
             </section>
 
             <section class="legal-sec">
-              <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+              <h2 class="legal-title">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
               <p>
                 <span data-mh-b64="{{ $legal.responsible_ddg | base64Encode }}"></span>
                 (Anschrift wie oben angegeben).
@@ -129,7 +125,7 @@
             </section>
 
             <section class="legal-sec">
-              <h2>Zweck dieser Webseite</h2>
+              <h2 class="legal-title">Zweck dieser Webseite</h2>
               <p>
                 Diese Webseite dient als persönliche Online-Visitenkarte und Lebenslauf zur Darstellung von
                 beruflichem Werdegang, Qualifikationen und technischen Projekten. Es werden keine kostenpflichtigen
@@ -138,7 +134,7 @@
             </section>
 
             <section class="legal-sec">
-              <h2>Haftung für Inhalte &amp; externe Links</h2>
+              <h2 class="legal-title">Haftung für Inhalte &amp; externe Links</h2>
               <p>
                 Die Inhalte dieser Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit
                 und Aktualität der Inhalte kann jedoch keine Gewähr übernommen werden. Diese Webseite enthält Links zu
@@ -148,7 +144,7 @@
             </section>
 
             <section class="legal-sec">
-              <h2>Urheberrecht</h2>
+              <h2 class="legal-title">Urheberrecht</h2>
               <p>
                 Die auf dieser Webseite erstellten Inhalte, Texte und Grafiken unterliegen dem deutschen Urheberrecht.
                 Eine Vervielfältigung oder Verbreitung außerhalb der gesetzlichen Schranken bedarf der vorherigen
@@ -159,10 +155,10 @@
           {{- else -}}
             {{- if eq $lang "en" -}}
             <section class="legal-sec">
-              <h2>1. Controller (Art. 4 (7) GDPR)</h2>
+              <h2 class="legal-title">1. Controller (Art. 4 (7) GDPR)</h2>
               <div class="legal-protected-card">
                 <p>
-                  <strong data-mh-b64="{{ $legal.name | base64Encode }}"></strong> ·
+                  <strong data-mh-b64="{{ $legal.name | base64Encode }}"></strong>,
                   <span data-mh-b64="{{ $legal.street | base64Encode }}"></span>,
                   <span data-mh-b64="{{ $legal.postal_city | base64Encode }}"></span>,
                   <span data-mh-b64="{{ $country | base64Encode }}"></span><br />
@@ -175,7 +171,7 @@
             </section>
 
             <section class="legal-sec">
-              <h2>2. Hosting, DNS &amp; Server Log Files</h2>
+              <h2 class="legal-title">2. Hosting, DNS &amp; Server Log Files</h2>
               <p>
                 This static website is self-hosted on a private Proxmox/Docker infrastructure running Nginx and routed
                 through Cloudflare (Cloudflare, Inc.) for DNS, TLS encryption, and DDoS/bot protection. When you visit
@@ -185,7 +181,7 @@
             </section>
 
             <section class="legal-sec">
-              <h2>3. Self-Hosted Web Fonts (Zero External CDN Requests)</h2>
+              <h2 class="legal-title">3. Self-Hosted Web Fonts (Zero External CDN Requests)</h2>
               <p>
                 All web fonts used on this website (<em>Big Shoulders Display</em>, <em>Instrument Sans</em>, and
                 <em>Instrument Serif</em>) are hosted locally as <code>.woff2</code> files on this server. No connection
@@ -194,7 +190,7 @@
             </section>
 
             <section class="legal-sec">
-              <h2>4. Zero Cookies, Zero Tracking: Local Preferences Only</h2>
+              <h2 class="legal-title">4. Zero Cookies, Zero Tracking: Local Preferences Only</h2>
               <div>
                 <p>
                   This site sets <strong>no marketing, analytics, or tracking cookies</strong> and loads no third-party
@@ -202,14 +198,14 @@
                   used pursuant to § 25 (2) No. 2 TDDDG:
                 </p>
                 <ul class="legal-list">
-                  <li><code>localStorage</code> (<code>mh_theme</code>, <code>mh_lang</code>): remembers your Day/Night mode and DE/EN language preference locally in your browser.</li>
+                  <li><code>localStorage</code> (<code>mh_theme</code>, <code>mh_lang</code>): remembers a Day or Night mode you picked yourself and your DE/EN language preference locally in your browser. Without a choice, the site follows your device setting and stores nothing for it.</li>
                   <li><code>sessionStorage</code> (<code>mh_intro_seen</code>): ensures the subtle opening circle entrance runs only once per browser session.</li>
                 </ul>
               </div>
             </section>
 
             <section class="legal-sec">
-              <h2>5. Contact by Email</h2>
+              <h2 class="legal-title">5. Contact by Email</h2>
               <p>
                 If you contact me via email, the information you provide is processed solely to handle your inquiry
                 (Art. 6 (1) lit. b or lit. f GDPR) and is deleted once it is no longer needed and no statutory retention
@@ -218,7 +214,7 @@
             </section>
 
             <section class="legal-sec">
-              <h2>6. External Links (GitHub &amp; LinkedIn)</h2>
+              <h2 class="legal-title">6. External Links (GitHub &amp; LinkedIn)</h2>
               <p>
                 References to GitHub and LinkedIn are standard hyperlinks, not embedded social plugins. Personal data is
                 only transmitted to those platforms if you actively click a link.
@@ -226,7 +222,7 @@
             </section>
 
             <section class="legal-sec">
-              <h2>7. Your Rights Under the GDPR</h2>
+              <h2 class="legal-title">7. Your Rights Under the GDPR</h2>
               <p>
                 You have the right to request access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17),
                 restriction of processing (Art. 18), data portability (Art. 20), and to object to processing (Art. 21).
@@ -236,10 +232,10 @@
             </section>
             {{- else -}}
             <section class="legal-sec">
-              <h2>1. Verantwortlicher (Art. 4 Nr. 7 DSGVO)</h2>
+              <h2 class="legal-title">1. Verantwortlicher (Art. 4 Nr. 7 DSGVO)</h2>
               <div class="legal-protected-card">
                 <p>
-                  <strong data-mh-b64="{{ $legal.name | base64Encode }}"></strong> ·
+                  <strong data-mh-b64="{{ $legal.name | base64Encode }}"></strong>,
                   <span data-mh-b64="{{ $legal.street | base64Encode }}"></span>,
                   <span data-mh-b64="{{ $legal.postal_city | base64Encode }}"></span>,
                   <span data-mh-b64="{{ $country | base64Encode }}"></span><br />
@@ -252,7 +248,7 @@
             </section>
 
             <section class="legal-sec">
-              <h2>2. Hosting, DNS &amp; Server-Logfiles</h2>
+              <h2 class="legal-title">2. Hosting, DNS &amp; Server-Logfiles</h2>
               <p>
                 Diese rein statische Webseite wird selbst auf einer eigenen Proxmox-/Docker-Infrastruktur über Nginx
                 betrieben und über Cloudflare (DNS, TLS-Verschlüsselung sowie DDoS- und Bot-Schutz) ausgeliefert.
@@ -263,7 +259,7 @@
             </section>
 
             <section class="legal-sec">
-              <h2>3. Lokal gehostete Schriftarten (kein Google Fonts CDN)</h2>
+              <h2 class="legal-title">3. Lokal gehostete Schriftarten (kein Google Fonts CDN)</h2>
               <p>
                 Alle verwendeten Schriftarten (<em>Big Shoulders Display</em>, <em>Instrument Sans</em> und
                 <em>Instrument Serif</em>) liegen als lokale <code>.woff2</code>-Dateien direkt auf diesem Server.
@@ -272,7 +268,7 @@
             </section>
 
             <section class="legal-sec">
-              <h2>4. Keine Cookies, kein Tracking: nur lokale Darstellungseinstellungen</h2>
+              <h2 class="legal-title">4. Keine Cookies, kein Tracking: nur lokale Darstellungseinstellungen</h2>
               <div>
                 <p>
                   Diese Webseite verwendet <strong>keine Cookies</strong>, keine Analyse- oder Werbe-Tracker und keine
@@ -280,14 +276,14 @@
                   dein Browser lokalen Speicher gemäß § 25 Abs. 2 Nr. 2 TDDDG (ohne Übertragung an Server):
                 </p>
                 <ul class="legal-list">
-                  <li><code>localStorage</code> (<code>mh_theme</code>, <code>mh_lang</code>): speichert lokal deine Wahl für Tag-/Nacht-Modus sowie Deutsch/Englisch.</li>
+                  <li><code>localStorage</code> (<code>mh_theme</code>, <code>mh_lang</code>): speichert lokal einen selbst gewählten Tag- oder Nacht-Modus sowie Deutsch/Englisch. Ohne eigene Wahl folgt die Seite der Einstellung deines Geräts und speichert dafür nichts.</li>
                   <li><code>sessionStorage</code> (<code>mh_intro_seen</code>): sorgt dafür, dass die kurze Eingangsanimation der drei Kreise nur einmal pro Browser-Sitzung abläuft.</li>
                 </ul>
               </div>
             </section>
 
             <section class="legal-sec">
-              <h2>5. Kontaktaufnahme per E-Mail</h2>
+              <h2 class="legal-title">5. Kontaktaufnahme per E-Mail</h2>
               <p>
                 Wenn du per E-Mail Kontakt aufnimmst, werden deine Angaben ausschließlich zur Bearbeitung deiner
                 Anfrage verarbeitet (Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO) und gelöscht, sobald sie für diesen Zweck
@@ -296,7 +292,7 @@
             </section>
 
             <section class="legal-sec">
-              <h2>6. Externe Links (GitHub &amp; LinkedIn)</h2>
+              <h2 class="legal-title">6. Externe Links (GitHub &amp; LinkedIn)</h2>
               <p>
                 Verweise auf GitHub und LinkedIn sind einfache Text-Links und keine eingebetteten Social-Media-Plugins.
                 Erst beim aktiven Anklicken eines Links werden Daten an den jeweiligen Zielanbieter übertragen.
@@ -304,7 +300,7 @@
             </section>
 
             <section class="legal-sec">
-              <h2>7. Deine Rechte nach der DSGVO</h2>
+              <h2 class="legal-title">7. Deine Rechte nach der DSGVO</h2>
               <p>
                 Du hast jederzeit das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17),
                 Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) sowie Widerspruch (Art. 21).
@@ -320,13 +316,13 @@
         <div class="legal-foot-links">
           <a href="{{ .Site.Params.imprint_path }}" class="btn btn--outline"{{ if eq $kind "imprint" }} aria-current="page"{{ end }}>{{ $ui.footer_imprint }}</a>
           <a href="{{ .Site.Params.privacy_path }}" class="btn btn--outline"{{ if eq $kind "privacy" }} aria-current="page"{{ end }}>{{ $ui.footer_privacy }}</a>
-          <a href="{{ .Site.Home.RelPermalink }}" class="btn btn--outline">{{ $ui.legal_back }}</a>
         </div>
       </div>
     </article>
   </main>
 
   {{- partial "footer.html" . -}}
-  <script src="/js/main.js?v=5" defer></script>
+  {{- partial "bottomnav.html" . -}}
+  <script src="/js/main.js?v=6" defer></script>
 </body>
 </html>

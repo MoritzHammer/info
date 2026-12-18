@@ -4,12 +4,10 @@
     <footer class="site-footer" id="kontakt">
       <div class="wrap">
         <div class="footer-cta">
-          <div class="footer-cta-copy">
-            <h2>{{ $ui.cta_prefix }} <em>{{ $ui.cta_em }}</em>{{ if $ui.cta_suffix }} {{ $ui.cta_suffix }}{{ end }}</h2>
-          </div>
+          <h2 class="footer-cta-title">{{ $ui.cta_prefix }} <em>{{ $ui.cta_em }}</em>{{ if $ui.cta_suffix }} {{ $ui.cta_suffix }}{{ end }}</h2>
           <div class="footer-cta-actions" id="cv-actions">
-            <a href="mailto:{{ .Site.Params.email }}" class="btn btn--primary">{{ $ui.cta_btn }}</a>
-            <a href="{{ .Site.Params.cv_url }}" download="Moritz_Hammer_Lebenslauf.pdf" class="btn btn--outline">{{ $ui.footer_cv_btn }}</a>
+            <a href="mailto:{{ .Site.Params.email }}" class="btn btn--primary" title="{{ $ui.cta_btn }}">{{ $ui.cta_btn }}</a>
+            <a href="{{ .Site.Params.cv_url }}" download="Moritz_Hammer_Lebenslauf.pdf" class="btn btn--outline" title="{{ $ui.footer_cv_btn }}">{{ $ui.footer_cv_btn }}</a>
           </div>
         </div>
 
@@ -17,10 +15,10 @@
           <div class="brand-col">
             <div class="logo">
               <span class="mark" aria-hidden="true">
-                <svg width="140" height="136" viewBox="0 0 140 136" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg width="140" height="136" viewBox="0 0 140 136" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
                   <circle class="c-yellow" cx="70" cy="44" r="42" fill="#F2B705"/>
-                  <circle class="c-cyan c-blue" cx="45" cy="87" r="42" fill="#1858C8"/>
-                  <circle class="c-magenta c-red" cx="95" cy="87" r="42" fill="#D92B2B"/>
+                  <circle class="c-blue" cx="45" cy="87" r="42" fill="#1858C8"/>
+                  <circle class="c-red" cx="95" cy="87" r="42" fill="#D92B2B"/>
                 </svg>
               </span>
               <span class="wordmark">MORITZ HAMMER</span>
@@ -28,22 +26,22 @@
             <p class="brand-tagline">{{ $ui.footer_tagline }}</p>
           </div>
 
-          <div class="footer-col">
+          <nav class="footer-col" aria-label="{{ $ui.footer_col_nav }}">
             <h3 class="col-heading">{{ $ui.footer_col_nav }}</h3>
             <a href="{{ $anchorBase }}#werdegang">{{ $ui.nav_work }}</a>
             <a href="{{ $anchorBase }}#schwerpunkte">{{ $ui.nav_focus }}</a>
             <a href="{{ $anchorBase }}#lebenslauf">{{ $ui.nav_cv }}</a>
             <a href="{{ $anchorBase }}#architektur">{{ $ui.nav_homelab }}</a>
-          </div>
+          </nav>
 
           <div class="footer-col">
             <h3 class="col-heading">{{ $ui.footer_col_contact }}</h3>
-            <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>
+            <a href="mailto:{{ .Site.Params.email }}" title="{{ $ui.cta_btn }}">{{ .Site.Params.email }}</a>
             <span class="footer-location">{{ .Site.Params.location }}</span>
             <div class="local-time">
               <span class="clock">
                 <span id="clock-hm">--:--</span>
-                <span class="off" id="clock-off">CET</span>
+                <span class="off" id="clock-off">UTC+1</span>
               </span>
               <div class="zone-switch" role="group" aria-label="{{ $ui.footer_tz_aria }}">
                 <button type="button" data-zone="Europe/Berlin" aria-pressed="true" title="Stuttgart">STR</button>
@@ -56,23 +54,17 @@
 
           <div class="footer-col" id="profile-links">
             <h3 class="col-heading">{{ $ui.footer_col_profiles }}</h3>
-            <a href="{{ .Site.Params.github }}" target="_blank" rel="noopener">GitHub ↗</a>
-            <a href="{{ .Site.Params.linkedin }}" target="_blank" rel="noopener">LinkedIn ↗</a>
-            <a href="{{ .Site.Params.cv_url }}" download="Moritz_Hammer_Lebenslauf.pdf">{{ $ui.footer_cv_link }}</a>
+            <a href="{{ .Site.Params.github }}" target="_blank" rel="noopener" title="GitHub">GitHub <span aria-hidden="true">↗</span></a>
+            <a href="{{ .Site.Params.linkedin }}" target="_blank" rel="noopener" title="LinkedIn">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href="{{ .Site.Params.cv_url }}" download="Moritz_Hammer_Lebenslauf.pdf" title="{{ $ui.footer_cv_link }}">{{ $ui.footer_cv_link }}</a>
             <a href="{{ .Site.Params.imprint_path }}" rel="nofollow">{{ $ui.footer_imprint }}</a>
             <a href="{{ .Site.Params.privacy_path }}" rel="nofollow">{{ $ui.footer_privacy }}</a>
           </div>
         </div>
 
         <div class="footer-bottom">
-          <span>© 2026 Moritz Hammer · {{ .Site.Params.location }}</span>
-          <span class="footer-legal-inline">
-            <a href="{{ .Site.Params.imprint_path }}" rel="nofollow">{{ $ui.footer_imprint }}</a>
-            <span aria-hidden="true">·</span>
-            <a href="{{ .Site.Params.privacy_path }}" rel="nofollow">{{ $ui.footer_privacy }}</a>
-            <span class="footer-sep" aria-hidden="true">·</span>
-            <span class="footer-built">{{ $ui.footer_built }}</span>
-          </span>
+          <span>© 2026 Moritz Hammer</span>
+          <span class="footer-built">{{ $ui.footer_built }}</span>
         </div>
       </div>
     </footer>
