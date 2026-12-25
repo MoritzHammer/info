@@ -1,3 +1,4 @@
+{{ define "main" }}
 {{- $lang := .Site.Language.Lang -}}
 {{- $p := index .Site.Data (printf "profile_%s" $lang) -}}
 {{- $ui := $p.ui -}}
@@ -5,15 +6,7 @@
 {{- $country := cond (eq $lang "en") $legal.country_en $legal.country_de -}}
 {{- $updated := cond (eq $lang "en") $legal.last_updated_en $legal.last_updated_de -}}
 {{- $kind := .Params.legal_kind | default "imprint" -}}
-<!DOCTYPE html>
-<html lang="{{ $lang }}">
-<head>
-  {{- partial "head.html" . -}}
-</head>
-<body id="top" class="legal-page">
-  {{- partial "nav.html" . -}}
 
-  <main id="main">
     <article class="section legal-section">
       <div class="wrap">
         <a class="detail-back" href="{{ .Site.Home.RelPermalink }}" title="{{ $ui.legal_back }}"><span aria-hidden="true">←</span> {{ $ui.legal_back }}</a>
@@ -319,10 +312,4 @@
         </div>
       </div>
     </article>
-  </main>
-
-  {{- partial "footer.html" . -}}
-  {{- partial "bottomnav.html" . -}}
-  <script src="/js/main.js?v=6" defer></script>
-</body>
-</html>
+{{ end }}
