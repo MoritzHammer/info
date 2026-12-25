@@ -1,4 +1,11 @@
+  {{- $pc := resources.Get "css/projects.css" | resources.Fingerprint }}
+  <link rel="stylesheet" href="{{ $pc.RelPermalink }}">
   {{- $css := resources.Get "css/info.css" | resources.Fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}">
   {{- $js := resources.Get "js/info.js" | resources.Fingerprint }}
   <script src="{{ $js.RelPermalink }}" defer></script>
+  {{- if .IsHome }}
+  {{- $same := slice .Site.Params.github .Site.Params.linkedin }}
+  {{- $ld := dict "@context" "https://schema.org" "@type" "Person" "name" .Site.Params.author "jobTitle" (cond (eq .Site.Language.Lang "de") "Anwendungsentwickler" "Application Developer") "worksFor" (dict "@type" "Organization" "name" "Axians Infoma") "url" .Site.Home.Permalink "image" (absURL "img/portrait.jpg") "description" .Site.Params.description "knowsAbout" (slice "C#" ".NET" "AL" "Angular" "Docker") "sameAs" $same }}
+  <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script> <!-- kit-ok: Datenblock, wird nicht ausgeführt -->
+  {{- end }}

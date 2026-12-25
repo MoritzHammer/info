@@ -2,7 +2,7 @@ baseURL = "https://info.moritzhammer.org/"
 defaultContentLanguage = "de"
 defaultContentLanguageInSubdir = false
 theme = "bauhaus-kit"
-disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
+disableKinds = ["taxonomy", "term", "RSS"]
 
 [languages]
   [languages.de]
@@ -155,3 +155,7 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
   responsible_ddg = "Moritz Hammer"
   last_updated_de = "November 2026"
   last_updated_en = "November 2026"
+
+[sitemap]
+  changefreq = "monthly"
+  priority = 0.5

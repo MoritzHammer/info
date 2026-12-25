@@ -1,0 +1,31 @@
+      {{- $p := index .Site.Data (printf "profile_%s" .Site.Language.Lang) -}}
+      {{- $ui := $p.ui -}}
+      <section class="section projects-band" id="projekte">
+        <div class="wrap">
+          <div class="band-head">
+            <div class="band-head-titles">
+              <h2 class="section-title">{{ $ui.projects_title }}</h2>
+              <p class="lead-serif">{{ $ui.projects_lead }}</p>
+            </div>
+            <a href="{{ .Site.Params.github }}" target="_blank" rel="noopener" class="btn btn--outline" title="{{ $ui.homelab_cta }}">{{ $ui.homelab_cta }} <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <div class="projects">
+            {{- range $p.projects }}
+            <article class="project-card">
+              <div class="post-meta">
+                <span class="post-tag">{{ .tag }}</span>
+                <span class="post-org">{{ .stack }}</span>
+              </div>
+              <h3 class="post-title">{{ .title }}</h3>
+              <p class="post-dek">{{ .dek }}</p>
+              <div class="project-links">
+                {{- with .demo }}<a href="{{ . }}" target="_blank" rel="noopener" class="project-link project-link--demo">{{ $ui.project_demo }} <span aria-hidden="true">↗</span></a>{{ end }}
+                {{- with .site }}<a href="{{ . }}" target="_blank" rel="noopener" class="project-link">{{ $ui.project_site }} <span aria-hidden="true">↗</span></a>{{ end }}
+                {{- with .repo }}<a href="{{ . }}" target="_blank" rel="noopener" class="project-link">{{ $ui.project_code }} <span aria-hidden="true">↗</span></a>{{ end }}
+              </div>
+            </article>
+            {{- end }}
+          </div>
+        </div>
+      </section>
