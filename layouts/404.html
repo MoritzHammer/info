@@ -1,17 +1,8 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="{{ site.Language.LanguageCode | default "de" }}">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>404: Seite nicht gefunden, Moritz Hammer</title>
-  <meta name="robots" content="noindex, nofollow" />
-  <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#F5F2EC" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#101113" media="(prefers-color-scheme: dark)" />
-  <script src="/js/theme-boot.js?v=6"></script>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="/css/style.css?v=6" />
+  {{- partial "head.html" . -}}
+  <meta name="robots" content="noindex, nofollow">
 </head>
 <body class="error-page">
   <main class="error-card" id="main">
@@ -29,6 +20,5 @@
       <a href="/en/" class="btn btn--outline" lang="en" title="Home (English)"><span aria-hidden="true">←</span> Home (English)</a>
     </div>
   </main>
-  <script src="/js/main.js?v=6" defer></script>
 </body>
 </html>

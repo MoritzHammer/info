@@ -1,6 +1,7 @@
 baseURL = "https://info.moritzhammer.org/"
 defaultContentLanguage = "de"
 defaultContentLanguageInSubdir = false
+theme = "bauhaus-kit"
 disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
 
 [languages]
@@ -12,11 +13,58 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
     [languages.de.params]
       description = "Moritz Hammer, Anwendungsentwickler bei Axians Infoma (C# / .NET & AL) und Staatlich geprüfter Techniker für Informationstechnik aus der Region Stuttgart."
       location = "Region Stuttgart"
-      og_locale = "de_DE"
-      og_image = "/og-card.png"
-      og_image_alt = "Moritz Hammer, Anwendungsentwickler für C# / .NET & AL aus der Region Stuttgart"
+      ogLocale = "de_DE"
+      ogImage = "/og-card.png"
+      ogImageAlt = "Moritz Hammer, Anwendungsentwickler für C# / .NET & AL aus der Region Stuttgart"
       imprint_path = "/impressum/"
       privacy_path = "/datenschutz/"
+    [[languages.de.menus.main]]
+      name = "Werdegang"
+      url = "#werdegang"
+      weight = 1
+      [languages.de.menus.main.params]
+        section = "werdegang"
+        icon = "work"
+    [[languages.de.menus.main]]
+      name = "Fokus"
+      url = "#schwerpunkte"
+      weight = 2
+      [languages.de.menus.main.params]
+        section = "schwerpunkte"
+        icon = "target"
+    [[languages.de.menus.main]]
+      name = "Lebenslauf"
+      url = "#lebenslauf"
+      weight = 3
+      [languages.de.menus.main.params]
+        section = "lebenslauf"
+        icon = "file"
+    [[languages.de.menus.main]]
+      name = "Technik"
+      url = "#architektur"
+      weight = 4
+      [languages.de.menus.main.params]
+        section = "architektur"
+        icon = "server"
+    [[languages.de.menus.main]]
+      name = "Kontakt"
+      url = "#kontakt"
+      weight = 5
+      [languages.de.menus.main.params]
+        section = "kontakt"
+        icon = "mail"
+    [[languages.de.menus.profile]]
+      name = "Lebenslauf (PDF)"
+      url = "/cv.pdf"
+      weight = 1
+    [[languages.de.menus.profile]]
+      name = "GitHub"
+      url = "https://github.com/MoritzHammer"
+      weight = 2
+    [[languages.de.menus.profile]]
+      name = "LinkedIn"
+      url = "https://www.linkedin.com/in/moritz-hammer-393516174"
+      weight = 3
 
   [languages.en]
     languageCode = "en-US"
@@ -26,14 +74,66 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
     [languages.en.params]
       description = "Moritz Hammer, Application Developer at Axians Infoma (C# / .NET & AL) and State-Certified IT Technician from the Stuttgart Region, Germany."
       location = "Stuttgart Region, Germany"
-      og_locale = "en_US"
-      og_image = "/og-card-en.png"
-      og_image_alt = "Moritz Hammer, Application Developer for C# / .NET & AL from the Stuttgart Region"
+      ogLocale = "en_US"
+      ogImage = "/og-card-en.png"
+      ogImageAlt = "Moritz Hammer, Application Developer for C# / .NET & AL from the Stuttgart Region"
       imprint_path = "/en/imprint/"
       privacy_path = "/en/privacy/"
+    [[languages.en.menus.main]]
+      name = "Experience"
+      url = "#werdegang"
+      weight = 1
+      [languages.en.menus.main.params]
+        section = "werdegang"
+        icon = "work"
+    [[languages.en.menus.main]]
+      name = "Focus"
+      url = "#schwerpunkte"
+      weight = 2
+      [languages.en.menus.main.params]
+        section = "schwerpunkte"
+        icon = "target"
+    [[languages.en.menus.main]]
+      name = "Resume"
+      url = "#lebenslauf"
+      weight = 3
+      [languages.en.menus.main.params]
+        section = "lebenslauf"
+        icon = "file"
+    [[languages.en.menus.main]]
+      name = "Engineering"
+      url = "#architektur"
+      weight = 4
+      [languages.en.menus.main.params]
+        section = "architektur"
+        icon = "server"
+    [[languages.en.menus.main]]
+      name = "Contact"
+      url = "#kontakt"
+      weight = 5
+      [languages.en.menus.main.params]
+        section = "kontakt"
+        icon = "mail"
+    [[languages.en.menus.profile]]
+      name = "Resume (PDF)"
+      url = "/cv.pdf"
+      weight = 1
+    [[languages.en.menus.profile]]
+      name = "GitHub"
+      url = "https://github.com/MoritzHammer"
+      weight = 2
+    [[languages.en.menus.profile]]
+      name = "LinkedIn"
+      url = "https://www.linkedin.com/in/moritz-hammer-393516174"
+      weight = 3
 
 [params]
   author = "Moritz Hammer"
+  scrollProgress = true
+  wordmark = "MORITZ HAMMER"
+  siteName = "Moritz Hammer"
+  icon = "/favicon.svg"
+  appleTouchIcon = "/apple-touch-icon.png"
   email = "email@moritzhammer.org"
   github = "https://github.com/MoritzHammer"
   linkedin = "https://www.linkedin.com/in/moritz-hammer-393516174"

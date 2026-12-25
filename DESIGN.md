@@ -23,3 +23,7 @@ Diese Seite folgt der Designsprache aus [`MoritzHammer/library` DESIGN.md](https
 ## Prüfen
 
 `hugo --minify`, dann bei 390 x 844 und 1440 x 900, in Tag, Nacht und System, kein seitliches Scrollen bei 320 px, `grep -rn "—" layouts data static/js static/css` ohne Treffer.
+
+## Kit
+
+Seit Dezember 2026 kommen Tokens, Schriften, Kopfzeile, untere Leiste, Tag/Nacht, Sprachumschalter und Lesefortschritt aus dem Theme [`bauhaus-kit`](https://github.com/MoritzHammer/Bauhaus-Kit) (`themes/bauhaus-kit`, `static/kit`, nie von Hand ändern). Aktualisieren: `node <kit>/tools/sync-hugo.mjs .`, prüfen: `node themes/bauhaus-kit/check.mjs .`. Eigenes dieser Seite liegt in `assets/css/info.css` und `assets/js/info.js`. `kit.baseline.json` listet Altlasten im CSS (Schriftgrößen, Abstände, Farben des Zeichens); nur neue Verstöße blockieren. Beim Aufräumen `node themes/bauhaus-kit/check.mjs . --write-baseline` neu schreiben.

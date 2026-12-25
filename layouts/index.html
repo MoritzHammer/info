@@ -1,22 +1,7 @@
-{{- $p := index .Site.Data (printf "profile_%s" .Site.Language.Lang) -}}
-<!DOCTYPE html>
-<html lang="{{ .Site.Language.Lang }}">
-<head>
-  {{- partial "head.html" . -}}
-</head>
-<body id="top">
-  {{- partial "nav.html" . -}}
-
-  <main id="main">
+{{ define "main" }}
     {{- partial "hero.html" . -}}
     {{- partial "work.html" . -}}
     {{- partial "focus.html" . -}}
     {{- partial "cv.html" . -}}
     {{- partial "homelab.html" . -}}
-  </main>
-
-  {{- partial "footer.html" . -}}
-  {{- partial "bottomnav.html" . -}}
-  <script src="/js/main.js?v=6" defer></script>
-</body>
-</html>
+{{ end }}
