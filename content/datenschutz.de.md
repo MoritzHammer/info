@@ -9,4 +9,6 @@ bodyClass: "legal-page"
 legal_kind: "privacy"
 translationKey: "privacy"
 noindex: true
+sitemap:
+  disable: true
 ---

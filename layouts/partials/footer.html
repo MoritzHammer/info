@@ -7,6 +7,8 @@
           <h2 class="footer-cta-title">{{ $ui.cta_prefix }} <em>{{ $ui.cta_em }}</em>{{ if $ui.cta_suffix }} {{ $ui.cta_suffix }}{{ end }}</h2>
           <div class="footer-cta-actions" id="cv-actions">
             <a href="mailto:{{ .Site.Params.email }}" class="btn btn--primary" title="{{ $ui.cta_btn }}">{{ $ui.cta_btn }}</a>
+            <a href="{{ .Site.Params.linkedin }}" target="_blank" rel="noopener" class="btn btn--outline" title="LinkedIn">{{ $ui.contact_linkedin }} <span aria-hidden="true">↗</span></a>
+            <a href="{{ .Site.Params.github }}" target="_blank" rel="noopener" class="btn btn--outline" title="GitHub">{{ $ui.contact_github }} <span aria-hidden="true">↗</span></a>
             <a href="{{ .Site.Params.cv_url }}" download="Moritz_Hammer_Lebenslauf.pdf" class="btn btn--outline" title="{{ $ui.footer_cv_btn }}">{{ $ui.footer_cv_btn }}</a>
           </div>
         </div>
@@ -31,6 +33,7 @@
             <a href="{{ $anchorBase }}#werdegang">{{ $ui.nav_work }}</a>
             <a href="{{ $anchorBase }}#schwerpunkte">{{ $ui.nav_focus }}</a>
             <a href="{{ $anchorBase }}#lebenslauf">{{ $ui.nav_cv }}</a>
+            <a href="{{ $anchorBase }}#projekte">{{ $ui.projects_title }}</a>
             <a href="{{ $anchorBase }}#architektur">{{ $ui.nav_homelab }}</a>
           </nav>
 

@@ -9,4 +9,6 @@ bodyClass: "legal-page"
 legal_kind: "imprint"
 translationKey: "imprint"
 noindex: true
+sitemap:
+  disable: true
 ---

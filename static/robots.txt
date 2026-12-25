@@ -69,3 +69,5 @@ Disallow: /
 
 User-agent: Applebot-Extended
 Disallow: /
+
+Sitemap: https://info.moritzhammer.org/sitemap.xml

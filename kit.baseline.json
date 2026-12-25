@@ -1,6 +1,6 @@
 [
   "assets/css/info.css|!important in display: Selektor genauer machen.|.site-header, .bottom-nav, .skip-link, .hero-stage, .footer-cta-actions, .zone-switch { display: none !important; }",
-  "assets/css/info.css|1068 Zeilen: ab 600 aufteilen.|.cv-main-col {",
+  "assets/css/info.css|1069 Zeilen: ab 600 aufteilen.|.cv-main-col {",
   "assets/css/info.css|Feste Farbe in --circle-blue: Token wie var(--ink) verwenden.|--circle-blue:   #1858C8;",
   "assets/css/info.css|Feste Farbe in --circle-red: Token wie var(--ink) verwenden.|--circle-red:    #D92B2B;",
   "assets/css/info.css|Feste Farbe in --circle-yellow: Token wie var(--ink) verwenden.|--circle-yellow: #F2B705;",
