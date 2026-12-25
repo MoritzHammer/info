@@ -75,7 +75,7 @@ hero:
   line1: "APPLICATION"
   line2: "DEVELOPER"
   phrase_initial: "for C# & AL."
-  caption: "Colour play"
+  caption: "Color play"
   status: "Since July 2026 at Axians Infoma"
   meta:
     - label: "Company"
@@ -98,11 +98,11 @@ work_tiles:
   - code: "ITS"
     chip: "09/2025 – 06/2026"
     title: "IT Technician"
-    desc: "Full-time advanced training at ITS Stuttgart as a <strong>State-Certified IT Technician</strong> focusing on software architecture, networking, capstone engineering, and the <strong>IHK Instructor Aptitude Exam (AEVO)</strong>."
+    desc: "Full-time advanced training at ITS Stuttgart as a <strong>State-Certified IT Technician</strong> focusing on software architecture, networking, capstone engineering, and the <strong>IHK Instructor Qualification (AEVO)</strong>."
   - code: "IO-LINK"
     chip: "2021 – 08/2025"
     title: "Balluff GmbH"
-    desc: "Worked as an <strong>Application Programmer</strong> (02/2024 – 08/2025) building Angular web apps, IO-Link protocol integrations, and RFID & SmartLight sensor projects following my <strong>IHK Software Developer</strong> apprenticeship."
+    desc: "Worked as an <strong>Application Programmer</strong> (02/2024 – 08/2025) building Angular web apps, IO-Link protocol integrations, and RFID & SmartLight sensor projects following my <strong>IT Specialist in Application Development (IHK)</strong> apprenticeship."
   - code: "DOCKER"
     chip: "DevOps & Infra"
     title: "Docker & Homelab"
@@ -140,7 +140,7 @@ focus_cards:
     body: "Deepened expertise in software architecture, network engineering, and applied project work at ITS Stuttgart, including the IHK Instructor Qualification (AEVO)."
   - tag: "Foundation & Craft"
     color: "ink"
-    title: "IHK Software Developer"
+    title: "IT Specialist in Application Development"
     org: "Balluff GmbH, 2021 – 2024"
     body: "Three-year German dual apprenticeship in application development focused on C# / .NET, Angular, relational databases, and automated testing."
 
@@ -180,7 +180,7 @@ cv:
       filled: 4
   qualifications:
     - "<strong>State-Certified IT Technician</strong> (Staatl. gepr. Techniker)"
-    - "<strong>Instructor Aptitude Certificate</strong> (AEVO, IHK)"
+    - "<strong>Instructor Qualification</strong> (AEVO, IHK)"
     - "<strong>IT Specialist in Application Development</strong> (IHK)"
   experience:
     - role: "Application Developer"
@@ -199,7 +199,7 @@ cv:
       points:
         - "Full-time advanced training focused on software engineering, networking, and system architecture."
         - "Concept, implementation, and technical documentation of a practical capstone project."
-        - "Completed <strong>Instructor Aptitude Certification (AEVO, IHK)</strong>."
+        - "Completed <strong>Instructor Qualification (AEVO, IHK)</strong>."
     - role: "Application Programmer"
       date: "02/2024 – 08/2025"
       org: "Balluff GmbH, Neuhausen"
@@ -207,7 +207,7 @@ cv:
       color: ""
       points:
         - "Built industrial web applications using <strong>Angular</strong> and TypeScript."
-        - "Implemented hardware-near communication for the <strong>IO-Link</strong> protocol."
+        - "Implemented low-level communication for the <strong>IO-Link</strong> protocol."
         - "Independently delivered two sensor projects (<strong>RFID</strong> & industrial <strong>SmartLight signal tower</strong>)."
   education:
     - role: "IT Specialist in Application Development (IHK)"
@@ -218,7 +218,7 @@ cv:
       points:
         - "Contributed to production software projects in <strong>C# / .NET</strong> and Angular."
         - "Designed modular software architectures, interfaces, and automated test suites."
-    - role: "History Studies"
+    - role: "Studies in History"
       date: "2019 – 2021"
       org: "University of Tübingen"
       badge: ""
