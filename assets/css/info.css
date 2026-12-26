@@ -1034,7 +1034,6 @@ a.cv-data-val {
   /* Handy: kleine Bildtafel neben dem Text statt einer bildschirmbreiten Grafik je Station */
   .work-row { grid-template-columns: 88px minmax(0, 1fr); gap: 16px; align-items: start; }
   .work-plate { aspect-ratio: 1; }
-  .work-plate svg { width: 150%; height: 100%; margin-left: -25%; }
 
   .focus-matrix { grid-template-columns: 1fr; }
   .focus-item,

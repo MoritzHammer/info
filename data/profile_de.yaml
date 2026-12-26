@@ -249,6 +249,11 @@ homelab:
 projects:
   - tag: "Selbst gehostet"
     stack: "Rust, SQLite, Vanilla-JS"
+    title: "Bibliothek"
+    dek: "Persönliche E-Book-Bibliothek für EPUB und MOBI mit Lesetracking und Statistik. Die Grundlage für Habits und das Bauhaus-Kit."
+    site: "https://library.moritzhammer.org"
+  - tag: "Selbst gehostet"
+    stack: "Rust, SQLite, Vanilla-JS"
     title: "Habits"
     dek: "Leichtgewichtiger Habit Tracker für den eigenen Server: Serien, Statistik, Erinnerungen per Push und Kalender, Datenpflege samt Import und Export."
     repo: "https://github.com/MoritzHammer/habits"
